@@ -48,7 +48,7 @@ EXIT_BUDGET = 3
 EXIT_PROVIDER = 4
 
 DEFAULT_COMMAND = "annotate"
-KNOWN_COMMANDS = ("annotate", "validate-data", "rq3", "reproduce")
+KNOWN_COMMANDS = ("annotate", "validate-data", "rq3", "reproduce", "rebuild")
 
 EPILOG = """examples:
   python run.py validate-data -c config/config.yaml
@@ -107,6 +107,14 @@ def build_parser() -> argparse.ArgumentParser:
                            help="retrain the random forest instead of reading its JSON")
     reproduce.add_argument("--rerun-llm", action="store_true",
                            help="rerun both annotation batches (needs an API key)")
+    from . import rebuild
+
+    rebuild_parser = sub.add_parser("rebuild", help="rebuild RQ1–RQ3 from the released Zenodo data")
+    rebuild_parser.add_argument("--zenodo-root", default=str(rebuild.ZENODO),
+                                help="root of the extracted Zenodo release")
+    rebuild_parser.add_argument("--output-dir", default=str(rebuild.PROJECT / "artifacts" / "rebuild"),
+                                help="parent directory for completed runs")
+    rebuild_parser.add_argument("--annotations", help="optional project annotation CSV to evaluate against gold")
     return parser
 
 
@@ -376,6 +384,11 @@ def main(argv=None) -> int:
         except SwepError as exc:
             print("rq3 error: %s" % exc, file=sys.stderr)
             return EXIT_UNEXPECTED
+
+    if command == "rebuild":
+        from . import rebuild
+
+        return rebuild.run(args)
 
     if command == "reproduce":
         # Same argument as rq3: no configuration file is needed, because the

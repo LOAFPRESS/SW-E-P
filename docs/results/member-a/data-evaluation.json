@@ -1,0 +1,5038 @@
+{
+  "rq1": {
+    "by_action": {
+      "anc95_ChatGPT-CodeReview": {
+        "granularity": "file",
+        "declared": 460,
+        "mature": 114,
+        "active": 74,
+        "prs": 2238,
+        "comments": 19549
+      },
+      "mattzcarey_code-review-gpt": {
+        "granularity": "file",
+        "declared": 37,
+        "mature": 11,
+        "active": 9,
+        "prs": 421,
+        "comments": 421
+      },
+      "coderabbitai_ai-pr-reviewer": {
+        "granularity": "hunk",
+        "declared": 108,
+        "mature": 27,
+        "active": 14,
+        "prs": 171,
+        "comments": 1911
+      },
+      "aidar-freeed_ai-codereviewer": {
+        "granularity": "hunk",
+        "declared": 47,
+        "mature": 8,
+        "active": 5,
+        "prs": 28,
+        "comments": 193
+      },
+      "kxxt_chatgpt-action": {
+        "granularity": "PR",
+        "declared": 7,
+        "mature": 2,
+        "active": 0,
+        "prs": 0,
+        "comments": 0
+      },
+      "cirolini_genai-code-review": {
+        "granularity": "PR",
+        "declared": 4,
+        "mature": 1,
+        "active": 0,
+        "prs": 0,
+        "comments": 0
+      },
+      "truongnh1992_gemini-ai-code-reviewer": {
+        "granularity": "hunk",
+        "declared": 5,
+        "mature": 0,
+        "active": 0,
+        "prs": 0,
+        "comments": 0
+      },
+      "feiskyer_ChatGPT-Reviewer": {
+        "granularity": "PR",
+        "declared": 3,
+        "mature": 1,
+        "active": 1,
+        "prs": 24,
+        "comments": 37
+      },
+      "adshao_chatgpt-code-review-action": {
+        "granularity": "PR",
+        "declared": 5,
+        "mature": 1,
+        "active": 0,
+        "prs": 0,
+        "comments": 0
+      },
+      "tmokmss_bedrock-pr-reviewer": {
+        "granularity": "hunk",
+        "declared": 6,
+        "mature": 1,
+        "active": 1,
+        "prs": 4,
+        "comments": 31
+      },
+      "Integral-Healthcare_robin-ai-reviewer": {
+        "granularity": "PR",
+        "declared": 8,
+        "mature": 4,
+        "active": 1,
+        "prs": 38,
+        "comments": 38
+      },
+      "presubmit_ai-reviewer": {
+        "granularity": "hunk",
+        "declared": 6,
+        "mature": 1,
+        "active": 1,
+        "prs": 3,
+        "comments": 10
+      },
+      "gvasilei_AutoReviewer": {
+        "granularity": "file",
+        "declared": 3,
+        "mature": 1,
+        "active": 0,
+        "prs": 0,
+        "comments": 0
+      },
+      "unsafecoerce_chatgpt-action": {
+        "granularity": "hunk",
+        "declared": 2,
+        "mature": 0,
+        "active": 0,
+        "prs": 0,
+        "comments": 0
+      },
+      "magnificode-ltd_chatgpt-code-reviewer": {
+        "granularity": "file",
+        "declared": 4,
+        "mature": 1,
+        "active": 1,
+        "prs": 1,
+        "comments": 3
+      },
+      "ca-dp_code-butler": {
+        "granularity": "PR",
+        "declared": 13,
+        "mature": 5,
+        "active": 5,
+        "prs": 74,
+        "comments": 133
+      }
+    },
+    "totals": {
+      "declared": 718,
+      "mature": 178,
+      "active": 112,
+      "prs": 3002,
+      "comments": 22326
+    },
+    "customized": 147,
+    "mature_without_activity": 66,
+    "zero_config_changes": 68,
+    "mean_config_changes": 4.022471910112359,
+    "top_four_actions": [
+      "anc95_ChatGPT-CodeReview",
+      "coderabbitai_ai-pr-reviewer",
+      "mattzcarey_code-review-gpt",
+      "aidar-freeed_ai-codereviewer"
+    ],
+    "top_four_totals": {
+      "active": 102,
+      "prs": 2858,
+      "comments": 22074
+    }
+  },
+  "gold": {
+    "count": 150,
+    "per_source": {
+      "file-level": 50,
+      "hunk-level": 50,
+      "human": 50
+    },
+    "labels": {
+      "General": 19,
+      "None": 11,
+      "Valid-Fully": 58,
+      "Valid-Partially": 13,
+      "Valid-Unaddressed": 43,
+      "Valid-Uncertain": 6
+    },
+    "deleted_file_rows": 6,
+    "duplicate_comment_ids": 0,
+    "missing_subsequent_changes": 1
+  },
+  "archived_runs": [
+    {
+      "run": 1,
+      "by_source": {
+        "file-level": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.84,
+            "macro_f1": 0.7122305764411028,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 0.9333333333333333,
+                "recall": 0.9333333333333333,
+                "f1": 0.9333333333333333,
+                "support": 15
+              },
+              "None": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 1
+              },
+              "Valid-Fully": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 2
+              },
+              "Valid-Partially": {
+                "precision": 0.6470588235294118,
+                "recall": 1.0,
+                "f1": 0.7857142857142858,
+                "support": 11
+              },
+              "Valid-Unaddressed": {
+                "precision": 0.9411764705882353,
+                "recall": 0.7619047619047619,
+                "f1": 0.8421052631578947,
+                "support": 21
+              }
+            },
+            "confusion_matrix": [
+              [
+                14,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                11,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                4,
+                16
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.96,
+            "macro_f1": 0.9540441176470589,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.9375,
+                "recall": 0.9375,
+                "f1": 0.9375,
+                "support": 16
+              },
+              "Valid": {
+                "precision": 0.9705882352941176,
+                "recall": 0.9705882352941176,
+                "f1": 0.9705882352941176,
+                "support": 34
+              }
+            },
+            "confusion_matrix": [
+              [
+                15,
+                1
+              ],
+              [
+                1,
+                33
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 33,
+            "accuracy": 0.8787878787878788,
+            "macro_f1": 0.8777777777777778,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.7647058823529411,
+                "recall": 1.0,
+                "f1": 0.8666666666666666,
+                "support": 13
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.888888888888889,
+                "support": 20
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0
+              ],
+              [
+                4,
+                16
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.92,
+            "macro_f1": 0.9047619047619047,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.7647058823529411,
+                "recall": 1.0,
+                "f1": 0.8666666666666666,
+                "support": 13
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.8918918918918919,
+                "f1": 0.9428571428571428,
+                "support": 37
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0
+              ],
+              [
+                4,
+                33
+              ]
+            ]
+          }
+        },
+        "hunk-level": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.86,
+            "macro_f1": 0.8303921568627451,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed",
+              "Valid-Uncertain"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 4
+              },
+              "None": {
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75,
+                "support": 4
+              },
+              "Valid-Fully": {
+                "precision": 0.8823529411764706,
+                "recall": 0.8823529411764706,
+                "f1": 0.8823529411764706,
+                "support": 17
+              },
+              "Valid-Partially": {
+                "precision": 0.3333333333333333,
+                "recall": 1.0,
+                "f1": 0.5,
+                "support": 1
+              },
+              "Valid-Unaddressed": {
+                "precision": 0.8947368421052632,
+                "recall": 0.8095238095238095,
+                "f1": 0.8500000000000001,
+                "support": 21
+              },
+              "Valid-Uncertain": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                4,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                15,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                2,
+                1,
+                17,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                3
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.96,
+            "macro_f1": 0.9255952380952381,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.875,
+                "recall": 0.875,
+                "f1": 0.875,
+                "support": 8
+              },
+              "Valid": {
+                "precision": 0.9761904761904762,
+                "recall": 0.9761904761904762,
+                "f1": 0.9761904761904762,
+                "support": 42
+              }
+            },
+            "confusion_matrix": [
+              [
+                7,
+                1
+              ],
+              [
+                1,
+                41
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 41,
+            "accuracy": 0.8780487804878049,
+            "macro_f1": 0.8768768768768769,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.8421052631578947,
+                "recall": 0.8888888888888888,
+                "f1": 0.8648648648648649,
+                "support": 18
+              },
+              "Not-Addressed": {
+                "precision": 0.9090909090909091,
+                "recall": 0.8695652173913043,
+                "f1": 0.888888888888889,
+                "support": 23
+              }
+            },
+            "confusion_matrix": [
+              [
+                16,
+                2
+              ],
+              [
+                3,
+                20
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.88,
+            "macro_f1": 0.8726655348047538,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.8,
+                "recall": 0.8888888888888888,
+                "f1": 0.8421052631578948,
+                "support": 18
+              },
+              "Not-Addressed": {
+                "precision": 0.9333333333333333,
+                "recall": 0.875,
+                "f1": 0.9032258064516129,
+                "support": 32
+              }
+            },
+            "confusion_matrix": [
+              [
+                16,
+                2
+              ],
+              [
+                4,
+                28
+              ]
+            ]
+          }
+        },
+        "human": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.84,
+            "macro_f1": 0.594679186228482,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed",
+              "Valid-Uncertain"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "None": {
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8,
+                "support": 6
+              },
+              "Valid-Fully": {
+                "precision": 1.0,
+                "recall": 0.8205128205128205,
+                "f1": 0.9014084507042254,
+                "support": 39
+              },
+              "Valid-Partially": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666,
+                "support": 1
+              },
+              "Valid-Unaddressed": {
+                "precision": 0.25,
+                "recall": 1.0,
+                "f1": 0.4,
+                "support": 1
+              },
+              "Valid-Uncertain": {
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                32,
+                1,
+                3,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.92,
+            "macro_f1": 0.851190476190476,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.7499999999999999,
+                "support": 6
+              },
+              "Valid": {
+                "precision": 1.0,
+                "recall": 0.9090909090909091,
+                "f1": 0.9523809523809523,
+                "support": 44
+              }
+            },
+            "confusion_matrix": [
+              [
+                6,
+                0
+              ],
+              [
+                4,
+                40
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 40,
+            "accuracy": 0.925,
+            "macro_f1": 0.812206572769953,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 1.0,
+                "recall": 0.918918918918919,
+                "f1": 0.9577464788732395,
+                "support": 37
+              },
+              "Not-Addressed": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                34,
+                3
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.88,
+            "macro_f1": 0.844074844074844,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 1.0,
+                "recall": 0.85,
+                "f1": 0.9189189189189189,
+                "support": 40
+              },
+              "Not-Addressed": {
+                "precision": 0.625,
+                "recall": 1.0,
+                "f1": 0.7692307692307693,
+                "support": 10
+              }
+            },
+            "confusion_matrix": [
+              [
+                34,
+                6
+              ],
+              [
+                0,
+                10
+              ]
+            ]
+          }
+        }
+      },
+      "pooled": {
+        "six_class": {
+          "n": 150,
+          "accuracy": 0.8466666666666667,
+          "macro_f1": 0.8454677927259845,
+          "labels": [
+            "General",
+            "None",
+            "Valid-Fully",
+            "Valid-Partially",
+            "Valid-Unaddressed",
+            "Valid-Uncertain"
+          ],
+          "per_class": {
+            "General": {
+              "precision": 0.9,
+              "recall": 0.9473684210526315,
+              "f1": 0.9230769230769231,
+              "support": 19
+            },
+            "None": {
+              "precision": 0.7142857142857143,
+              "recall": 0.9090909090909091,
+              "f1": 0.8,
+              "support": 11
+            },
+            "Valid-Fully": {
+              "precision": 0.9591836734693877,
+              "recall": 0.8103448275862069,
+              "f1": 0.8785046728971961,
+              "support": 58
+            },
+            "Valid-Partially": {
+              "precision": 0.5909090909090909,
+              "recall": 1.0,
+              "f1": 0.7428571428571429,
+              "support": 13
+            },
+            "Valid-Unaddressed": {
+              "precision": 0.85,
+              "recall": 0.7906976744186046,
+              "f1": 0.8192771084337349,
+              "support": 43
+            },
+            "Valid-Uncertain": {
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "f1": 0.9090909090909091,
+              "support": 6
+            }
+          },
+          "confusion_matrix": [
+            [
+              18,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              47,
+              3,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              2,
+              5,
+              34,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ]
+        },
+        "stage1_validity": {
+          "n": 150,
+          "accuracy": 0.9466666666666667,
+          "macro_f1": 0.920550847457627,
+          "labels": [
+            "NonValid",
+            "Valid"
+          ],
+          "per_class": {
+            "NonValid": {
+              "precision": 0.8235294117647058,
+              "recall": 0.9333333333333333,
+              "f1": 0.8749999999999999,
+              "support": 30
+            },
+            "Valid": {
+              "precision": 0.9827586206896551,
+              "recall": 0.95,
+              "f1": 0.9661016949152542,
+              "support": 120
+            }
+          },
+          "confusion_matrix": [
+            [
+              28,
+              2
+            ],
+            [
+              6,
+              114
+            ]
+          ]
+        },
+        "stage2_addressing": {
+          "n": 114,
+          "accuracy": 0.8947368421052632,
+          "macro_f1": 0.889855072463768,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.9,
+              "recall": 0.9264705882352942,
+              "f1": 0.9130434782608695,
+              "support": 68
+            },
+            "Not-Addressed": {
+              "precision": 0.8863636363636364,
+              "recall": 0.8478260869565217,
+              "f1": 0.8666666666666666,
+              "support": 46
+            }
+          },
+          "confusion_matrix": [
+            [
+              63,
+              5
+            ],
+            [
+              7,
+              39
+            ]
+          ]
+        },
+        "binary": {
+          "n": 150,
+          "accuracy": 0.8933333333333333,
+          "macro_f1": 0.8930290604385809,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.8873239436619719,
+              "recall": 0.8873239436619719,
+              "f1": 0.8873239436619719,
+              "support": 71
+            },
+            "Not-Addressed": {
+              "precision": 0.8987341772151899,
+              "recall": 0.8987341772151899,
+              "f1": 0.8987341772151899,
+              "support": 79
+            }
+          },
+          "confusion_matrix": [
+            [
+              63,
+              8
+            ],
+            [
+              8,
+              71
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "run": 2,
+      "by_source": {
+        "file-level": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.84,
+            "macro_f1": 0.7773260073260073,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 0.9230769230769231,
+                "recall": 0.8,
+                "f1": 0.8571428571428571,
+                "support": 15
+              },
+              "None": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666,
+                "support": 1
+              },
+              "Valid-Fully": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666,
+                "support": 2
+              },
+              "Valid-Partially": {
+                "precision": 0.7333333333333333,
+                "recall": 1.0,
+                "f1": 0.846153846153846,
+                "support": 11
+              },
+              "Valid-Unaddressed": {
+                "precision": 0.8947368421052632,
+                "recall": 0.8095238095238095,
+                "f1": 0.8500000000000001,
+                "support": 21
+              }
+            },
+            "confusion_matrix": [
+              [
+                12,
+                1,
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                11,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                3,
+                17
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.94,
+            "macro_f1": 0.9298737727910238,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.9333333333333333,
+                "recall": 0.875,
+                "f1": 0.9032258064516129,
+                "support": 16
+              },
+              "Valid": {
+                "precision": 0.9428571428571428,
+                "recall": 0.9705882352941176,
+                "f1": 0.9565217391304348,
+                "support": 34
+              }
+            },
+            "confusion_matrix": [
+              [
+                14,
+                2
+              ],
+              [
+                1,
+                33
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 33,
+            "accuracy": 0.9090909090909091,
+            "macro_f1": 0.907735321528425,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.8125,
+                "recall": 1.0,
+                "f1": 0.896551724137931,
+                "support": 13
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.85,
+                "f1": 0.9189189189189189,
+                "support": 20
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0
+              ],
+              [
+                3,
+                17
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.94,
+            "macro_f1": 0.9271491015055853,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.8125,
+                "recall": 1.0,
+                "f1": 0.896551724137931,
+                "support": 13
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.918918918918919,
+                "f1": 0.9577464788732395,
+                "support": 37
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0
+              ],
+              [
+                3,
+                34
+              ]
+            ]
+          }
+        },
+        "hunk-level": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.88,
+            "macro_f1": 0.8077206906154274,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed",
+              "Valid-Uncertain"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75,
+                "support": 4
+              },
+              "None": {
+                "precision": 1.0,
+                "recall": 0.75,
+                "f1": 0.8571428571428571,
+                "support": 4
+              },
+              "Valid-Fully": {
+                "precision": 0.8947368421052632,
+                "recall": 1.0,
+                "f1": 0.9444444444444444,
+                "support": 17
+              },
+              "Valid-Partially": {
+                "precision": 0.25,
+                "recall": 1.0,
+                "f1": 0.4,
+                "support": 1
+              },
+              "Valid-Unaddressed": {
+                "precision": 1.0,
+                "recall": 0.8095238095238095,
+                "f1": 0.8947368421052632,
+                "support": 21
+              },
+              "Valid-Uncertain": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                3,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                17,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                2,
+                1,
+                17,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                3
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.94,
+            "macro_f1": 0.8823529411764706,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.8571428571428571,
+                "recall": 0.75,
+                "f1": 0.7999999999999999,
+                "support": 8
+              },
+              "Valid": {
+                "precision": 0.9534883720930233,
+                "recall": 0.9761904761904762,
+                "f1": 0.9647058823529412,
+                "support": 42
+              }
+            },
+            "confusion_matrix": [
+              [
+                6,
+                2
+              ],
+              [
+                1,
+                41
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 41,
+            "accuracy": 0.926829268292683,
+            "macro_f1": 0.9266547406082289,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923,
+                "support": 18
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.8695652173913043,
+                "f1": 0.9302325581395349,
+                "support": 23
+              }
+            },
+            "confusion_matrix": [
+              [
+                18,
+                0
+              ],
+              [
+                3,
+                20
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.9,
+            "macro_f1": 0.8966515088879703,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.782608695652174,
+                "recall": 1.0,
+                "f1": 0.878048780487805,
+                "support": 18
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.84375,
+                "f1": 0.9152542372881356,
+                "support": 32
+              }
+            },
+            "confusion_matrix": [
+              [
+                18,
+                0
+              ],
+              [
+                5,
+                27
+              ]
+            ]
+          }
+        },
+        "human": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.86,
+            "macro_f1": 0.5956349206349206,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed",
+              "Valid-Uncertain"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "None": {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571,
+                "support": 6
+              },
+              "Valid-Fully": {
+                "precision": 1.0,
+                "recall": 0.8461538461538461,
+                "f1": 0.9166666666666666,
+                "support": 39
+              },
+              "Valid-Partially": {
+                "precision": 0.3333333333333333,
+                "recall": 1.0,
+                "f1": 0.5,
+                "support": 1
+              },
+              "Valid-Unaddressed": {
+                "precision": 0.3333333333333333,
+                "recall": 1.0,
+                "f1": 0.5,
+                "support": 1
+              },
+              "Valid-Uncertain": {
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                33,
+                2,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.94,
+            "macro_f1": 0.8823529411764706,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8,
+                "support": 6
+              },
+              "Valid": {
+                "precision": 1.0,
+                "recall": 0.9318181818181818,
+                "f1": 0.9647058823529412,
+                "support": 44
+              }
+            },
+            "confusion_matrix": [
+              [
+                6,
+                0
+              ],
+              [
+                3,
+                41
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 41,
+            "accuracy": 0.9512195121951219,
+            "macro_f1": 0.8614864864864864,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 1.0,
+                "recall": 0.9473684210526315,
+                "f1": 0.972972972972973,
+                "support": 38
+              },
+              "Not-Addressed": {
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.7499999999999999,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                36,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.92,
+            "macro_f1": 0.8903508771929824,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 1.0,
+                "recall": 0.9,
+                "f1": 0.9473684210526316,
+                "support": 40
+              },
+              "Not-Addressed": {
+                "precision": 0.7142857142857143,
+                "recall": 1.0,
+                "f1": 0.8333333333333333,
+                "support": 10
+              }
+            },
+            "confusion_matrix": [
+              [
+                36,
+                4
+              ],
+              [
+                0,
+                10
+              ]
+            ]
+          }
+        }
+      },
+      "pooled": {
+        "six_class": {
+          "n": 150,
+          "accuracy": 0.86,
+          "macro_f1": 0.8447782752660801,
+          "labels": [
+            "General",
+            "None",
+            "Valid-Fully",
+            "Valid-Partially",
+            "Valid-Unaddressed",
+            "Valid-Uncertain"
+          ],
+          "per_class": {
+            "General": {
+              "precision": 0.8333333333333334,
+              "recall": 0.7894736842105263,
+              "f1": 0.8108108108108109,
+              "support": 19
+            },
+            "None": {
+              "precision": 0.7692307692307693,
+              "recall": 0.9090909090909091,
+              "f1": 0.8333333333333333,
+              "support": 11
+            },
+            "Valid-Fully": {
+              "precision": 0.9622641509433962,
+              "recall": 0.8793103448275862,
+              "f1": 0.9189189189189189,
+              "support": 58
+            },
+            "Valid-Partially": {
+              "precision": 0.5909090909090909,
+              "recall": 1.0,
+              "f1": 0.7428571428571429,
+              "support": 13
+            },
+            "Valid-Unaddressed": {
+              "precision": 0.8974358974358975,
+              "recall": 0.813953488372093,
+              "f1": 0.8536585365853658,
+              "support": 43
+            },
+            "Valid-Uncertain": {
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "f1": 0.9090909090909091,
+              "support": 6
+            }
+          },
+          "confusion_matrix": [
+            [
+              15,
+              1,
+              0,
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              51,
+              3,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              4,
+              35,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ]
+        },
+        "stage1_validity": {
+          "n": 150,
+          "accuracy": 0.94,
+          "macro_f1": 0.9074010563138761,
+          "labels": [
+            "NonValid",
+            "Valid"
+          ],
+          "per_class": {
+            "NonValid": {
+              "precision": 0.8387096774193549,
+              "recall": 0.8666666666666667,
+              "f1": 0.8524590163934426,
+              "support": 30
+            },
+            "Valid": {
+              "precision": 0.9663865546218487,
+              "recall": 0.9583333333333334,
+              "f1": 0.9623430962343097,
+              "support": 120
+            }
+          },
+          "confusion_matrix": [
+            [
+              26,
+              4
+            ],
+            [
+              5,
+              115
+            ]
+          ]
+        },
+        "stage2_addressing": {
+          "n": 115,
+          "accuracy": 0.9304347826086956,
+          "macro_f1": 0.9263764404609475,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.9178082191780822,
+              "recall": 0.9710144927536232,
+              "f1": 0.943661971830986,
+              "support": 69
+            },
+            "Not-Addressed": {
+              "precision": 0.9523809523809523,
+              "recall": 0.8695652173913043,
+              "f1": 0.909090909090909,
+              "support": 46
+            }
+          },
+          "confusion_matrix": [
+            [
+              67,
+              2
+            ],
+            [
+              6,
+              40
+            ]
+          ]
+        },
+        "binary": {
+          "n": 150,
+          "accuracy": 0.92,
+          "macro_f1": 0.9199430706280023,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.8933333333333333,
+              "recall": 0.9436619718309859,
+              "f1": 0.9178082191780823,
+              "support": 71
+            },
+            "Not-Addressed": {
+              "precision": 0.9466666666666667,
+              "recall": 0.8987341772151899,
+              "f1": 0.9220779220779222,
+              "support": 79
+            }
+          },
+          "confusion_matrix": [
+            [
+              67,
+              4
+            ],
+            [
+              8,
+              71
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "run": 3,
+      "by_source": {
+        "file-level": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.8,
+            "macro_f1": 0.8157509157509157,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 0.9230769230769231,
+                "recall": 0.8,
+                "f1": 0.8571428571428571,
+                "support": 15
+              },
+              "None": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 1
+              },
+              "Valid-Fully": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666,
+                "support": 2
+              },
+              "Valid-Partially": {
+                "precision": 0.6470588235294118,
+                "recall": 1.0,
+                "f1": 0.7857142857142858,
+                "support": 11
+              },
+              "Valid-Unaddressed": {
+                "precision": 0.8333333333333334,
+                "recall": 0.7142857142857143,
+                "f1": 0.7692307692307692,
+                "support": 21
+              }
+            },
+            "confusion_matrix": [
+              [
+                12,
+                0,
+                0,
+                0,
+                3
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                11,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                5,
+                15
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.92,
+            "macro_f1": 0.9047619047619047,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.9285714285714286,
+                "recall": 0.8125,
+                "f1": 0.8666666666666666,
+                "support": 16
+              },
+              "Valid": {
+                "precision": 0.9166666666666666,
+                "recall": 0.9705882352941176,
+                "f1": 0.9428571428571428,
+                "support": 34
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                3
+              ],
+              [
+                1,
+                33
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 33,
+            "accuracy": 0.8484848484848485,
+            "macro_f1": 0.8479262672811059,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.7222222222222222,
+                "recall": 1.0,
+                "f1": 0.8387096774193548,
+                "support": 13
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.75,
+                "f1": 0.8571428571428571,
+                "support": 20
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0
+              ],
+              [
+                5,
+                15
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.9,
+            "macro_f1": 0.8831229546517063,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.7222222222222222,
+                "recall": 1.0,
+                "f1": 0.8387096774193548,
+                "support": 13
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.8648648648648649,
+                "f1": 0.927536231884058,
+                "support": 37
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0
+              ],
+              [
+                5,
+                32
+              ]
+            ]
+          }
+        },
+        "hunk-level": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.88,
+            "macro_f1": 0.7919312169312169,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed",
+              "Valid-Uncertain"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75,
+                "support": 4
+              },
+              "None": {
+                "precision": 1.0,
+                "recall": 0.75,
+                "f1": 0.8571428571428571,
+                "support": 4
+              },
+              "Valid-Fully": {
+                "precision": 0.8947368421052632,
+                "recall": 1.0,
+                "f1": 0.9444444444444444,
+                "support": 17
+              },
+              "Valid-Partially": {
+                "precision": 0.3333333333333333,
+                "recall": 1.0,
+                "f1": 0.5,
+                "support": 1
+              },
+              "Valid-Unaddressed": {
+                "precision": 0.9473684210526315,
+                "recall": 0.8571428571428571,
+                "f1": 0.9,
+                "support": 21
+              },
+              "Valid-Uncertain": {
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                3,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                17,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1,
+                1,
+                18,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                2
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.94,
+            "macro_f1": 0.8823529411764706,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.8571428571428571,
+                "recall": 0.75,
+                "f1": 0.7999999999999999,
+                "support": 8
+              },
+              "Valid": {
+                "precision": 0.9534883720930233,
+                "recall": 0.9761904761904762,
+                "f1": 0.9647058823529412,
+                "support": 42
+              }
+            },
+            "confusion_matrix": [
+              [
+                6,
+                2
+              ],
+              [
+                1,
+                41
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 41,
+            "accuracy": 0.9512195121951219,
+            "macro_f1": 0.950956937799043,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.9,
+                "recall": 1.0,
+                "f1": 0.9473684210526316,
+                "support": 18
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.9130434782608695,
+                "f1": 0.9545454545454545,
+                "support": 23
+              }
+            },
+            "confusion_matrix": [
+              [
+                18,
+                0
+              ],
+              [
+                2,
+                21
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.92,
+            "macro_f1": 0.9166666666666667,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.8181818181818182,
+                "recall": 1.0,
+                "f1": 0.9,
+                "support": 18
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.875,
+                "f1": 0.9333333333333333,
+                "support": 32
+              }
+            },
+            "confusion_matrix": [
+              [
+                18,
+                0
+              ],
+              [
+                4,
+                28
+              ]
+            ]
+          }
+        },
+        "human": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.86,
+            "macro_f1": 0.6066239316239316,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed",
+              "Valid-Uncertain"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "None": {
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923,
+                "support": 6
+              },
+              "Valid-Fully": {
+                "precision": 1.0,
+                "recall": 0.8461538461538461,
+                "f1": 0.9166666666666666,
+                "support": 39
+              },
+              "Valid-Partially": {
+                "precision": 0.3333333333333333,
+                "recall": 1.0,
+                "f1": 0.5,
+                "support": 1
+              },
+              "Valid-Unaddressed": {
+                "precision": 0.3333333333333333,
+                "recall": 1.0,
+                "f1": 0.5,
+                "support": 1
+              },
+              "Valid-Uncertain": {
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                33,
+                2,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.94,
+            "macro_f1": 0.8823529411764706,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8,
+                "support": 6
+              },
+              "Valid": {
+                "precision": 1.0,
+                "recall": 0.9318181818181818,
+                "f1": 0.9647058823529412,
+                "support": 44
+              }
+            },
+            "confusion_matrix": [
+              [
+                6,
+                0
+              ],
+              [
+                3,
+                41
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 41,
+            "accuracy": 0.9512195121951219,
+            "macro_f1": 0.8614864864864864,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 1.0,
+                "recall": 0.9473684210526315,
+                "f1": 0.972972972972973,
+                "support": 38
+              },
+              "Not-Addressed": {
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.7499999999999999,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                36,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.92,
+            "macro_f1": 0.8903508771929824,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 1.0,
+                "recall": 0.9,
+                "f1": 0.9473684210526316,
+                "support": 40
+              },
+              "Not-Addressed": {
+                "precision": 0.7142857142857143,
+                "recall": 1.0,
+                "f1": 0.8333333333333333,
+                "support": 10
+              }
+            },
+            "confusion_matrix": [
+              [
+                36,
+                4
+              ],
+              [
+                0,
+                10
+              ]
+            ]
+          }
+        }
+      },
+      "pooled": {
+        "six_class": {
+          "n": 150,
+          "accuracy": 0.8466666666666667,
+          "macro_f1": 0.8264971404793852,
+          "labels": [
+            "General",
+            "None",
+            "Valid-Fully",
+            "Valid-Partially",
+            "Valid-Unaddressed",
+            "Valid-Uncertain"
+          ],
+          "per_class": {
+            "General": {
+              "precision": 0.7894736842105263,
+              "recall": 0.7894736842105263,
+              "f1": 0.7894736842105263,
+              "support": 19
+            },
+            "None": {
+              "precision": 0.9090909090909091,
+              "recall": 0.9090909090909091,
+              "f1": 0.9090909090909091,
+              "support": 11
+            },
+            "Valid-Fully": {
+              "precision": 0.9622641509433962,
+              "recall": 0.8793103448275862,
+              "f1": 0.9189189189189189,
+              "support": 58
+            },
+            "Valid-Partially": {
+              "precision": 0.5652173913043478,
+              "recall": 1.0,
+              "f1": 0.7222222222222222,
+              "support": 13
+            },
+            "Valid-Unaddressed": {
+              "precision": 0.85,
+              "recall": 0.7906976744186046,
+              "f1": 0.8192771084337349,
+              "support": 43
+            },
+            "Valid-Uncertain": {
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8,
+              "support": 6
+            }
+          },
+          "confusion_matrix": [
+            [
+              15,
+              0,
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              51,
+              3,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              1,
+              6,
+              34,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1,
+              4
+            ]
+          ]
+        },
+        "stage1_validity": {
+          "n": 150,
+          "accuracy": 0.9333333333333333,
+          "macro_f1": 0.8958333333333334,
+          "labels": [
+            "NonValid",
+            "Valid"
+          ],
+          "per_class": {
+            "NonValid": {
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "f1": 0.8333333333333334,
+              "support": 30
+            },
+            "Valid": {
+              "precision": 0.9583333333333334,
+              "recall": 0.9583333333333334,
+              "f1": 0.9583333333333334,
+              "support": 120
+            }
+          },
+          "confusion_matrix": [
+            [
+              25,
+              5
+            ],
+            [
+              5,
+              115
+            ]
+          ]
+        },
+        "stage2_addressing": {
+          "n": 115,
+          "accuracy": 0.9217391304347826,
+          "macro_f1": 0.916807330600434,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.9054054054054054,
+              "recall": 0.9710144927536232,
+              "f1": 0.937062937062937,
+              "support": 69
+            },
+            "Not-Addressed": {
+              "precision": 0.9512195121951219,
+              "recall": 0.8478260869565217,
+              "f1": 0.8965517241379309,
+              "support": 46
+            }
+          },
+          "confusion_matrix": [
+            [
+              67,
+              2
+            ],
+            [
+              7,
+              39
+            ]
+          ]
+        },
+        "binary": {
+          "n": 150,
+          "accuracy": 0.9133333333333333,
+          "macro_f1": 0.9132986527944511,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.881578947368421,
+              "recall": 0.9436619718309859,
+              "f1": 0.9115646258503401,
+              "support": 71
+            },
+            "Not-Addressed": {
+              "precision": 0.9459459459459459,
+              "recall": 0.8860759493670886,
+              "f1": 0.9150326797385621,
+              "support": 79
+            }
+          },
+          "confusion_matrix": [
+            [
+              67,
+              4
+            ],
+            [
+              9,
+              70
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "run": 4,
+      "by_source": {
+        "file-level": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.86,
+            "macro_f1": 0.7895667550839964,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 0.9285714285714286,
+                "recall": 0.8666666666666667,
+                "f1": 0.896551724137931,
+                "support": 15
+              },
+              "None": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666,
+                "support": 1
+              },
+              "Valid-Fully": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666,
+                "support": 2
+              },
+              "Valid-Partially": {
+                "precision": 0.7333333333333333,
+                "recall": 1.0,
+                "f1": 0.846153846153846,
+                "support": 11
+              },
+              "Valid-Unaddressed": {
+                "precision": 0.9444444444444444,
+                "recall": 0.8095238095238095,
+                "f1": 0.8717948717948718,
+                "support": 21
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                11,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                3,
+                17
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.96,
+            "macro_f1": 0.9540441176470589,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.9375,
+                "recall": 0.9375,
+                "f1": 0.9375,
+                "support": 16
+              },
+              "Valid": {
+                "precision": 0.9705882352941176,
+                "recall": 0.9705882352941176,
+                "f1": 0.9705882352941176,
+                "support": 34
+              }
+            },
+            "confusion_matrix": [
+              [
+                15,
+                1
+              ],
+              [
+                1,
+                33
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 33,
+            "accuracy": 0.9090909090909091,
+            "macro_f1": 0.907735321528425,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.8125,
+                "recall": 1.0,
+                "f1": 0.896551724137931,
+                "support": 13
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.85,
+                "f1": 0.9189189189189189,
+                "support": 20
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0
+              ],
+              [
+                3,
+                17
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.94,
+            "macro_f1": 0.9271491015055853,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.8125,
+                "recall": 1.0,
+                "f1": 0.896551724137931,
+                "support": 13
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.918918918918919,
+                "f1": 0.9577464788732395,
+                "support": 37
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0
+              ],
+              [
+                3,
+                34
+              ]
+            ]
+          }
+        },
+        "hunk-level": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.92,
+            "macro_f1": 0.8567562067562068,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed",
+              "Valid-Uncertain"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 0.8,
+                "recall": 1.0,
+                "f1": 0.888888888888889,
+                "support": 4
+              },
+              "None": {
+                "precision": 1.0,
+                "recall": 0.75,
+                "f1": 0.8571428571428571,
+                "support": 4
+              },
+              "Valid-Fully": {
+                "precision": 0.9444444444444444,
+                "recall": 1.0,
+                "f1": 0.9714285714285714,
+                "support": 17
+              },
+              "Valid-Partially": {
+                "precision": 0.3333333333333333,
+                "recall": 1.0,
+                "f1": 0.5,
+                "support": 1
+              },
+              "Valid-Unaddressed": {
+                "precision": 1.0,
+                "recall": 0.8571428571428571,
+                "f1": 0.923076923076923,
+                "support": 21
+              },
+              "Valid-Uncertain": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                4,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                17,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1,
+                1,
+                18,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                3
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.96,
+            "macro_f1": 0.9255952380952381,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.875,
+                "recall": 0.875,
+                "f1": 0.875,
+                "support": 8
+              },
+              "Valid": {
+                "precision": 0.9761904761904762,
+                "recall": 0.9761904761904762,
+                "f1": 0.9761904761904762,
+                "support": 42
+              }
+            },
+            "confusion_matrix": [
+              [
+                7,
+                1
+              ],
+              [
+                1,
+                41
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 41,
+            "accuracy": 0.9512195121951219,
+            "macro_f1": 0.950956937799043,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.9,
+                "recall": 1.0,
+                "f1": 0.9473684210526316,
+                "support": 18
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.9130434782608695,
+                "f1": 0.9545454545454545,
+                "support": 23
+              }
+            },
+            "confusion_matrix": [
+              [
+                18,
+                0
+              ],
+              [
+                2,
+                21
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.94,
+            "macro_f1": 0.9369482976040353,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923,
+                "support": 18
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.90625,
+                "f1": 0.9508196721311475,
+                "support": 32
+              }
+            },
+            "confusion_matrix": [
+              [
+                18,
+                0
+              ],
+              [
+                3,
+                29
+              ]
+            ]
+          }
+        },
+        "human": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.88,
+            "macro_f1": 0.7449094284710723,
+            "labels": [
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed",
+              "Valid-Uncertain"
+            ],
+            "per_class": {
+              "None": {
+                "precision": 0.7142857142857143,
+                "recall": 0.8333333333333334,
+                "f1": 0.7692307692307692,
+                "support": 6
+              },
+              "Valid-Fully": {
+                "precision": 1.0,
+                "recall": 0.8717948717948718,
+                "f1": 0.9315068493150686,
+                "support": 39
+              },
+              "Valid-Partially": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666,
+                "support": 1
+              },
+              "Valid-Unaddressed": {
+                "precision": 0.3333333333333333,
+                "recall": 1.0,
+                "f1": 0.5,
+                "support": 1
+              },
+              "Valid-Uncertain": {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                5,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                2,
+                34,
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                3
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.94,
+            "macro_f1": 0.8673740053050398,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.7142857142857143,
+                "recall": 0.8333333333333334,
+                "f1": 0.7692307692307692,
+                "support": 6
+              },
+              "Valid": {
+                "precision": 0.9767441860465116,
+                "recall": 0.9545454545454546,
+                "f1": 0.9655172413793104,
+                "support": 44
+              }
+            },
+            "confusion_matrix": [
+              [
+                5,
+                1
+              ],
+              [
+                2,
+                42
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 42,
+            "accuracy": 0.9523809523809523,
+            "macro_f1": 0.8864864864864865,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 1.0,
+                "recall": 0.9473684210526315,
+                "f1": 0.972972972972973,
+                "support": 38
+              },
+              "Not-Addressed": {
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8,
+                "support": 4
+              }
+            },
+            "confusion_matrix": [
+              [
+                36,
+                2
+              ],
+              [
+                0,
+                4
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.92,
+            "macro_f1": 0.8903508771929824,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 1.0,
+                "recall": 0.9,
+                "f1": 0.9473684210526316,
+                "support": 40
+              },
+              "Not-Addressed": {
+                "precision": 0.7142857142857143,
+                "recall": 1.0,
+                "f1": 0.8333333333333333,
+                "support": 10
+              }
+            },
+            "confusion_matrix": [
+              [
+                36,
+                4
+              ],
+              [
+                0,
+                10
+              ]
+            ]
+          }
+        }
+      },
+      "pooled": {
+        "six_class": {
+          "n": 150,
+          "accuracy": 0.8866666666666667,
+          "macro_f1": 0.867214494356315,
+          "labels": [
+            "General",
+            "None",
+            "Valid-Fully",
+            "Valid-Partially",
+            "Valid-Unaddressed",
+            "Valid-Uncertain"
+          ],
+          "per_class": {
+            "General": {
+              "precision": 0.8947368421052632,
+              "recall": 0.8947368421052632,
+              "f1": 0.8947368421052632,
+              "support": 19
+            },
+            "None": {
+              "precision": 0.75,
+              "recall": 0.8181818181818182,
+              "f1": 0.7826086956521738,
+              "support": 11
+            },
+            "Valid-Fully": {
+              "precision": 0.9811320754716981,
+              "recall": 0.896551724137931,
+              "f1": 0.9369369369369369,
+              "support": 58
+            },
+            "Valid-Partially": {
+              "precision": 0.65,
+              "recall": 1.0,
+              "f1": 0.787878787878788,
+              "support": 13
+            },
+            "Valid-Unaddressed": {
+              "precision": 0.9230769230769231,
+              "recall": 0.8372093023255814,
+              "f1": 0.878048780487805,
+              "support": 43
+            },
+            "Valid-Uncertain": {
+              "precision": 0.8571428571428571,
+              "recall": 1.0,
+              "f1": 0.923076923076923,
+              "support": 6
+            }
+          },
+          "confusion_matrix": [
+            [
+              17,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              9,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              52,
+              2,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              13,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              1,
+              4,
+              36,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              6
+            ]
+          ]
+        },
+        "stage1_validity": {
+          "n": 150,
+          "accuracy": 0.9533333333333334,
+          "macro_f1": 0.927978599355237,
+          "labels": [
+            "NonValid",
+            "Valid"
+          ],
+          "per_class": {
+            "NonValid": {
+              "precision": 0.8709677419354839,
+              "recall": 0.9,
+              "f1": 0.8852459016393444,
+              "support": 30
+            },
+            "Valid": {
+              "precision": 0.9747899159663865,
+              "recall": 0.9666666666666667,
+              "f1": 0.9707112970711297,
+              "support": 120
+            }
+          },
+          "confusion_matrix": [
+            [
+              27,
+              3
+            ],
+            [
+              4,
+              116
+            ]
+          ]
+        },
+        "stage2_addressing": {
+          "n": 116,
+          "accuracy": 0.9396551724137931,
+          "macro_f1": 0.9367157665030006,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.9305555555555556,
+              "recall": 0.9710144927536232,
+              "f1": 0.9503546099290779,
+              "support": 69
+            },
+            "Not-Addressed": {
+              "precision": 0.9545454545454546,
+              "recall": 0.8936170212765957,
+              "f1": 0.9230769230769231,
+              "support": 47
+            }
+          },
+          "confusion_matrix": [
+            [
+              67,
+              2
+            ],
+            [
+              5,
+              42
+            ]
+          ]
+        },
+        "binary": {
+          "n": 150,
+          "accuracy": 0.9333333333333333,
+          "macro_f1": 0.9332264957264957,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.9178082191780822,
+              "recall": 0.9436619718309859,
+              "f1": 0.9305555555555556,
+              "support": 71
+            },
+            "Not-Addressed": {
+              "precision": 0.948051948051948,
+              "recall": 0.9240506329113924,
+              "f1": 0.9358974358974359,
+              "support": 79
+            }
+          },
+          "confusion_matrix": [
+            [
+              67,
+              4
+            ],
+            [
+              6,
+              73
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "run": 5,
+      "by_source": {
+        "file-level": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.84,
+            "macro_f1": 0.8106943604221282,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 0.9285714285714286,
+                "recall": 0.8666666666666667,
+                "f1": 0.896551724137931,
+                "support": 15
+              },
+              "None": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 1
+              },
+              "Valid-Fully": {
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5,
+                "support": 2
+              },
+              "Valid-Partially": {
+                "precision": 0.6875,
+                "recall": 1.0,
+                "f1": 0.8148148148148148,
+                "support": 11
+              },
+              "Valid-Unaddressed": {
+                "precision": 0.9411764705882353,
+                "recall": 0.7619047619047619,
+                "f1": 0.8421052631578947,
+                "support": 21
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                11,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                4,
+                16
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.94,
+            "macro_f1": 0.9298737727910238,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.9333333333333333,
+                "recall": 0.875,
+                "f1": 0.9032258064516129,
+                "support": 16
+              },
+              "Valid": {
+                "precision": 0.9428571428571428,
+                "recall": 0.9705882352941176,
+                "f1": 0.9565217391304348,
+                "support": 34
+              }
+            },
+            "confusion_matrix": [
+              [
+                14,
+                2
+              ],
+              [
+                1,
+                33
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 33,
+            "accuracy": 0.8787878787878788,
+            "macro_f1": 0.8777777777777778,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.7647058823529411,
+                "recall": 1.0,
+                "f1": 0.8666666666666666,
+                "support": 13
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.888888888888889,
+                "support": 20
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0
+              ],
+              [
+                4,
+                16
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.9,
+            "macro_f1": 0.8831229546517063,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.7222222222222222,
+                "recall": 1.0,
+                "f1": 0.8387096774193548,
+                "support": 13
+              },
+              "Not-Addressed": {
+                "precision": 1.0,
+                "recall": 0.8648648648648649,
+                "f1": 0.927536231884058,
+                "support": 37
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0
+              ],
+              [
+                5,
+                32
+              ]
+            ]
+          }
+        },
+        "hunk-level": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.92,
+            "macro_f1": 0.8807787342579309,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed",
+              "Valid-Uncertain"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 4
+              },
+              "None": {
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75,
+                "support": 4
+              },
+              "Valid-Fully": {
+                "precision": 0.9411764705882353,
+                "recall": 0.9411764705882353,
+                "f1": 0.9411764705882353,
+                "support": 17
+              },
+              "Valid-Partially": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666,
+                "support": 1
+              },
+              "Valid-Unaddressed": {
+                "precision": 0.95,
+                "recall": 0.9047619047619048,
+                "f1": 0.9268292682926829,
+                "support": 21
+              },
+              "Valid-Uncertain": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                4,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                16,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                19,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                3
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.96,
+            "macro_f1": 0.9255952380952381,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.875,
+                "recall": 0.875,
+                "f1": 0.875,
+                "support": 8
+              },
+              "Valid": {
+                "precision": 0.9761904761904762,
+                "recall": 0.9761904761904762,
+                "f1": 0.9761904761904762,
+                "support": 42
+              }
+            },
+            "confusion_matrix": [
+              [
+                7,
+                1
+              ],
+              [
+                1,
+                41
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 41,
+            "accuracy": 0.9512195121951219,
+            "macro_f1": 0.9504830917874396,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.9444444444444444,
+                "recall": 0.9444444444444444,
+                "f1": 0.9444444444444444,
+                "support": 18
+              },
+              "Not-Addressed": {
+                "precision": 0.9565217391304348,
+                "recall": 0.9565217391304348,
+                "f1": 0.9565217391304348,
+                "support": 23
+              }
+            },
+            "confusion_matrix": [
+              [
+                17,
+                1
+              ],
+              [
+                1,
+                22
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.94,
+            "macro_f1": 0.9356499356499357,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 0.8947368421052632,
+                "recall": 0.9444444444444444,
+                "f1": 0.918918918918919,
+                "support": 18
+              },
+              "Not-Addressed": {
+                "precision": 0.967741935483871,
+                "recall": 0.9375,
+                "f1": 0.9523809523809523,
+                "support": 32
+              }
+            },
+            "confusion_matrix": [
+              [
+                17,
+                1
+              ],
+              [
+                2,
+                30
+              ]
+            ]
+          }
+        },
+        "human": {
+          "six_class": {
+            "n": 50,
+            "accuracy": 0.84,
+            "macro_f1": 0.5805555555555555,
+            "labels": [
+              "General",
+              "None",
+              "Valid-Fully",
+              "Valid-Partially",
+              "Valid-Unaddressed",
+              "Valid-Uncertain"
+            ],
+            "per_class": {
+              "General": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "None": {
+                "precision": 0.8333333333333334,
+                "recall": 0.8333333333333334,
+                "f1": 0.8333333333333334,
+                "support": 6
+              },
+              "Valid-Fully": {
+                "precision": 1.0,
+                "recall": 0.8461538461538461,
+                "f1": 0.9166666666666666,
+                "support": 39
+              },
+              "Valid-Partially": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666,
+                "support": 1
+              },
+              "Valid-Unaddressed": {
+                "precision": 0.25,
+                "recall": 1.0,
+                "f1": 0.4,
+                "support": 1
+              },
+              "Valid-Uncertain": {
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1": 0.6666666666666666,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                5,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                33,
+                1,
+                3,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          "stage1_validity": {
+            "n": 50,
+            "accuracy": 0.96,
+            "macro_f1": 0.9169435215946844,
+            "labels": [
+              "NonValid",
+              "Valid"
+            ],
+            "per_class": {
+              "NonValid": {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571,
+                "support": 6
+              },
+              "Valid": {
+                "precision": 1.0,
+                "recall": 0.9545454545454546,
+                "f1": 0.9767441860465117,
+                "support": 44
+              }
+            },
+            "confusion_matrix": [
+              [
+                6,
+                0
+              ],
+              [
+                2,
+                42
+              ]
+            ]
+          },
+          "stage2_addressing": {
+            "n": 42,
+            "accuracy": 0.9047619047619048,
+            "macro_f1": 0.7729729729729731,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 1.0,
+                "recall": 0.8974358974358975,
+                "f1": 0.945945945945946,
+                "support": 39
+              },
+              "Not-Addressed": {
+                "precision": 0.42857142857142855,
+                "recall": 1.0,
+                "f1": 0.6,
+                "support": 3
+              }
+            },
+            "confusion_matrix": [
+              [
+                35,
+                4
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          },
+          "binary": {
+            "n": 50,
+            "accuracy": 0.9,
+            "macro_f1": 0.8666666666666667,
+            "labels": [
+              "Addressed",
+              "Not-Addressed"
+            ],
+            "per_class": {
+              "Addressed": {
+                "precision": 1.0,
+                "recall": 0.875,
+                "f1": 0.9333333333333333,
+                "support": 40
+              },
+              "Not-Addressed": {
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8,
+                "support": 10
+              }
+            },
+            "confusion_matrix": [
+              [
+                35,
+                5
+              ],
+              [
+                0,
+                10
+              ]
+            ]
+          }
+        }
+      },
+      "pooled": {
+        "six_class": {
+          "n": 150,
+          "accuracy": 0.8666666666666667,
+          "macro_f1": 0.8462370962370963,
+          "labels": [
+            "General",
+            "None",
+            "Valid-Fully",
+            "Valid-Partially",
+            "Valid-Unaddressed",
+            "Valid-Uncertain"
+          ],
+          "per_class": {
+            "General": {
+              "precision": 0.85,
+              "recall": 0.8947368421052632,
+              "f1": 0.8717948717948718,
+              "support": 19
+            },
+            "None": {
+              "precision": 0.8181818181818182,
+              "recall": 0.8181818181818182,
+              "f1": 0.8181818181818182,
+              "support": 11
+            },
+            "Valid-Fully": {
+              "precision": 0.9615384615384616,
+              "recall": 0.8620689655172413,
+              "f1": 0.9090909090909091,
+              "support": 58
+            },
+            "Valid-Partially": {
+              "precision": 0.65,
+              "recall": 1.0,
+              "f1": 0.787878787878788,
+              "support": 13
+            },
+            "Valid-Unaddressed": {
+              "precision": 0.8780487804878049,
+              "recall": 0.8372093023255814,
+              "f1": 0.8571428571428572,
+              "support": 43
+            },
+            "Valid-Uncertain": {
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "f1": 0.8333333333333334,
+              "support": 6
+            }
+          },
+          "confusion_matrix": [
+            [
+              17,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              9,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              50,
+              2,
+              4,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              13,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              4,
+              36,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ]
+        },
+        "stage1_validity": {
+          "n": 150,
+          "accuracy": 0.9533333333333334,
+          "macro_f1": 0.927978599355237,
+          "labels": [
+            "NonValid",
+            "Valid"
+          ],
+          "per_class": {
+            "NonValid": {
+              "precision": 0.8709677419354839,
+              "recall": 0.9,
+              "f1": 0.8852459016393444,
+              "support": 30
+            },
+            "Valid": {
+              "precision": 0.9747899159663865,
+              "recall": 0.9666666666666667,
+              "f1": 0.9707112970711297,
+              "support": 120
+            }
+          },
+          "confusion_matrix": [
+            [
+              27,
+              3
+            ],
+            [
+              4,
+              116
+            ]
+          ]
+        },
+        "stage2_addressing": {
+          "n": 116,
+          "accuracy": 0.9137931034482759,
+          "macro_f1": 0.9099378881987578,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.9285714285714286,
+              "recall": 0.9285714285714286,
+              "f1": 0.9285714285714286,
+              "support": 70
+            },
+            "Not-Addressed": {
+              "precision": 0.8913043478260869,
+              "recall": 0.8913043478260869,
+              "f1": 0.8913043478260869,
+              "support": 46
+            }
+          },
+          "confusion_matrix": [
+            [
+              65,
+              5
+            ],
+            [
+              5,
+              41
+            ]
+          ]
+        },
+        "binary": {
+          "n": 150,
+          "accuracy": 0.9133333333333333,
+          "macro_f1": 0.9131441806601042,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.9027777777777778,
+              "recall": 0.9154929577464789,
+              "f1": 0.9090909090909091,
+              "support": 71
+            },
+            "Not-Addressed": {
+              "precision": 0.9230769230769231,
+              "recall": 0.9113924050632911,
+              "f1": 0.9171974522292994,
+              "support": 79
+            }
+          },
+          "confusion_matrix": [
+            [
+              65,
+              6
+            ],
+            [
+              7,
+              72
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "archived_mean": {
+    "six_class": {
+      "accuracy": 0.8613333333333333,
+      "accuracy_paper": 0.861,
+      "accuracy_delta_pp": 0.03333333333332966,
+      "macro_f1": 0.7463700428641094,
+      "macro_f1_paper": 0.746,
+      "macro_f1_delta_pp": 0.03700428641093545
+    },
+    "stage1_validity": {
+      "accuracy": 0.9453333333333332,
+      "accuracy_paper": 0.945,
+      "accuracy_delta_pp": 0.03333333333332966,
+      "macro_f1": 0.9076202111813244,
+      "macro_f1_paper": 0.908,
+      "macro_f1_delta_pp": -0.03797888186756193
+    },
+    "stage2_addressing": {
+      "accuracy": 0.9178240594094252,
+      "accuracy_paper": 0.918,
+      "accuracy_delta_pp": -0.017594059057479683,
+      "macro_f1": 0.8846346703977686,
+      "macro_f1_paper": 0.885,
+      "macro_f1_delta_pp": -0.03653296022314567
+    },
+    "binary": {
+      "accuracy": 0.9146666666666666,
+      "accuracy_paper": 0.915,
+      "accuracy_delta_pp": -0.033333333333340764,
+      "macro_f1": 0.8977121402006872,
+      "macro_f1_paper": 0.898,
+      "macro_f1_delta_pp": -0.028785979931278405
+    }
+  },
+  "inputs": {
+    "analyze_config_file/data/commit_statistics.csv": "541476efb40ac01ee78cffe1c864d4d7c64c3d4ec409f7eab8d58baa7e3f79f9",
+    "analyze_config_file/data/final_config_stats.csv": "63b95624ec788cc1b37b9311d44a405f6b43720186e8f77ccf8cd5d05d103c84",
+    "_data/anc95_ChatGPT-CodeReview/crawled_data/repo_mentioning.csv": "a9b435a22140b303a77b90a3e7580458ffd44c98c6c2b1fd5f7b0f7eeb905115",
+    "_data/anc95_ChatGPT-CodeReview/crawled_data/pr_review_map.csv": "d93877100ce3821c8dc9a79f386c7cebdb661e3b0d143c095a3b056f8e5b1b24",
+    "_data/mattzcarey_code-review-gpt/crawled_data/repo_mentioning.csv": "abba3837d0473fa35f6ae9577e846434144731a1727e42a259f6d94033c4bfde",
+    "_data/mattzcarey_code-review-gpt/crawled_data/pr_comment_map.csv": "ce4eab083d48a824d081258de6b916bd63e601144270621f04d067081bf9be6f",
+    "_data/coderabbitai_ai-pr-reviewer/crawled_data/repo_mentioning.csv": "c92db4ba31f908728343f35f6ad8fe59af5ca1a84bb8f725c4352894231f10b1",
+    "_data/coderabbitai_ai-pr-reviewer/crawled_data/pr_review_map.csv": "d71c6c2e23d5f640187eb63ec7a44fe64702c2b1afcdd5f312f5b58a0639bd9b",
+    "_data/aidar-freeed_ai-codereviewer/crawled_data/repo_mentioning.csv": "cf9475300e0e2c77d9541c88383213ba93b1efb73679ee4db3036c312f0a8b08",
+    "_data/aidar-freeed_ai-codereviewer/crawled_data/pr_review_map.csv": "47d4c39c42ed21b27be519fe95b280e7fb298bb8b9dc941ca04d9a9f52dc6ae5",
+    "_data/kxxt_chatgpt-action/crawled_data/repo_mentioning.csv": "dade52f7707d41d5353a3f6abb71c68384421d1ec71c796e4e946ebf0c5c0ecb",
+    "_data/kxxt_chatgpt-action/crawled_data/pr_comment_map.csv": "12b6982d4618d662f3f54ee0890e92e3ae7891dd067fabecd46997b2f1f4cadb",
+    "_data/cirolini_genai-code-review/crawled_data/repo_mentioning.csv": "e8e16924c045b422873f02720480ce1c00707dedad24b0ad739d5e18af9f75f5",
+    "_data/cirolini_genai-code-review/crawled_data/pr_comment_map.csv": "12b6982d4618d662f3f54ee0890e92e3ae7891dd067fabecd46997b2f1f4cadb",
+    "_data/truongnh1992_gemini-ai-code-reviewer/crawled_data/repo_mentioning.csv": "fc66a063c4a3d3f57a5cc2bfa07dc7dcb811d3dfd12b5b642cb5a856468c9c25",
+    "_data/feiskyer_ChatGPT-Reviewer/crawled_data/repo_mentioning.csv": "6aea90fea1ed3659fdb1990eec5f4c01b71ab677caf7c558c1eae4cac1b018ed",
+    "_data/feiskyer_ChatGPT-Reviewer/crawled_data/pr_comment_map.csv": "c2768f94c7e5beb4382c61f7fddc9c57777ff1e8592f526d3715f5c1b98199da",
+    "_data/adshao_chatgpt-code-review-action/crawled_data/repo_mentioning.csv": "0c21620c36467aa1ee2cc042edf4d58fd51b6b60399e2e674d2ad484e59d1d2e",
+    "_data/adshao_chatgpt-code-review-action/crawled_data/pr_comment_map.csv": "12b6982d4618d662f3f54ee0890e92e3ae7891dd067fabecd46997b2f1f4cadb",
+    "_data/tmokmss_bedrock-pr-reviewer/crawled_data/repo_mentioning.csv": "340bf6ef31c93d7b693eb2b6ad52d825fa31804cb6bdf339f47daded3d440053",
+    "_data/tmokmss_bedrock-pr-reviewer/crawled_data/pr_review_map.csv": "c81784c940f2ac3b97d9f1ef2d4db6ec140dff3e0575af0a2157d8a67ffd9c40",
+    "_data/Integral-Healthcare_robin-ai-reviewer/crawled_data/repo_mentioning.csv": "aa38c6799e172e1f0aca69a1599f27aee762678a6762d0c2f44f850290964355",
+    "_data/Integral-Healthcare_robin-ai-reviewer/crawled_data/pr_comment_map.csv": "3021de218c9faf769f9c1bb8b1f2b4b085b63a9d83166b99adbf62a53f578887",
+    "_data/presubmit_ai-reviewer/crawled_data/repo_mentioning.csv": "2dfd4a3a9fb77294df3a3f1f59d05361211c7b0f93da445c99159807b57219df",
+    "_data/presubmit_ai-reviewer/crawled_data/pr_review_map.csv": "0e67ced3ad0454cc5011a42fcfcdf9d401720015f2ecbe6233cbdc92c3d9c58d",
+    "_data/gvasilei_AutoReviewer/crawled_data/repo_mentioning.csv": "a9825c3d7ac5e6d1553d5743b5435908d7209a2b1684db8c26ca76d6831deaae",
+    "_data/gvasilei_AutoReviewer/crawled_data/pr_review_map.csv": "12b6982d4618d662f3f54ee0890e92e3ae7891dd067fabecd46997b2f1f4cadb",
+    "_data/unsafecoerce_chatgpt-action/crawled_data/repo_mentioning.csv": "db3477c09ad1d090a4a97b0409b2e2f41215743209102faa29fe774a1988864d",
+    "_data/magnificode-ltd_chatgpt-code-reviewer/crawled_data/repo_mentioning.csv": "bcd48c1a135535bcad80ad96ac370887ee193be4e34ec29cb14cf0de86ff9586",
+    "_data/magnificode-ltd_chatgpt-code-reviewer/crawled_data/pr_review_map.csv": "0851ce651de057787d1345e07729d5002dc65a220a4c1139679869a6c67f4e2c",
+    "_data/ca-dp_code-butler/crawled_data/repo_mentioning.csv": "b04748e0e7797f3d4dfaa0f466a583d3bee5a998247fb2d25c4d1460cf783267",
+    "_data/ca-dp_code-butler/crawled_data/pr_comment_map.csv": "d6e4b75c5871d61dd09b0e4d92b8dda8cb2680ea225f874129fcf998fa312bf1",
+    "llm_analysis/input/sampled_file_level_review.csv": "9c2e7f91ce4ee456bb1733dd59ca34b126d5fd2f7f593422a88dbcc20e259bb3",
+    "llm_analysis/labeled/(resolved)sampled_file_level_review.csv": "7f38acf44a7a9992ffb75ccd9dc192cf38f92eda06beca55751c98c084bcf65c",
+    "llm_analysis/input/sampled_patch_level_review.csv": "8262b359ddfd1fe1902f264fcba89672568e19184c7af0442b2120c3d120cd09",
+    "llm_analysis/labeled/(resolved)sampled_patch_level_review.csv": "11734774acd6af8c7ac366b4de232358ab63c87e348fb62b75e563320acbfbec",
+    "llm_analysis/input/sampled_human_review.csv": "7382a89c02d3ffd0181dcc2a5cc9d6ed3caffed59310af39d43bee2d172938da",
+    "llm_analysis/labeled/(resolved)sampled_human_review.csv": "99c315a7e490b359588b0774a7e16c8a8f4dbe48dd92c57ce6b9cea24bb182d1",
+    "llm_analysis/output/sampled_file_level_review/Addressed_openai-o3-mini_p=4.7(1)_based_Suggestion_openai-gpt-4.1_p=3.12(1)(f).csv": "d14e80942d7db2d420e541a651c9c2542d73db74c2b5a1e697f1993431b7a903",
+    "llm_analysis/output/sampled_patch_level_review/Addressed_openai-o3-mini_p=4.7(1)_based_Suggestion_openai-gpt-4.1_p=3.12(1)(f).csv": "9e11bf31acc23e95e8e84b3abcb72c2a022b0f60fe748838389c88d7c328a5d1",
+    "llm_analysis/output/sampled_human_review/Addressed_openai-o3-mini_p=4.7(1)_based_Suggestion_openai-gpt-4.1_p=3.12(1)(f).csv": "8eb714feda5237d52bc64d86f5ab07cb3a650fcfeaaa3c4a7fd18db8b01ac325",
+    "llm_analysis/output/sampled_file_level_review/Addressed_openai-o3-mini_p=4.7(2)_based_Suggestion_openai-gpt-4.1_p=3.12(2)(f).csv": "3488c1bd7abb86ef5369bf33b6ddfc098c3e2c51ddcd4b63b118a23e9ce92620",
+    "llm_analysis/output/sampled_patch_level_review/Addressed_openai-o3-mini_p=4.7(2)_based_Suggestion_openai-gpt-4.1_p=3.12(2)(f).csv": "1ee9da070d557901b163541d54790f837929892923b529fdc9df6e0986ee251e",
+    "llm_analysis/output/sampled_human_review/Addressed_openai-o3-mini_p=4.7(2)_based_Suggestion_openai-gpt-4.1_p=3.12(2)(f).csv": "6a8b410895351ced33552dc4ebbe7b89fecd108448419b68230a85e2da6d1dd4",
+    "llm_analysis/output/sampled_file_level_review/Addressed_openai-o3-mini_p=4.7(3)_based_Suggestion_openai-gpt-4.1_p=3.12(3)(f).csv": "40e0d173ad8103fc32530e7b5d6633ead63cf77b3400d791ea730bf857859c68",
+    "llm_analysis/output/sampled_patch_level_review/Addressed_openai-o3-mini_p=4.7(3)_based_Suggestion_openai-gpt-4.1_p=3.12(3)(f).csv": "f69326918c2fdb9bba57f1d2789c10c07af09e60a86e92eb00ec161d587bd883",
+    "llm_analysis/output/sampled_human_review/Addressed_openai-o3-mini_p=4.7(3)_based_Suggestion_openai-gpt-4.1_p=3.12(3)(f).csv": "e68198a6b77de9684782905e4adea6ec97940b2207fff832ecb8a09c6c50f4de",
+    "llm_analysis/output/sampled_file_level_review/Addressed_openai-o3-mini_p=4.7(4)_based_Suggestion_openai-gpt-4.1_p=3.12(4)(f).csv": "18db567dea1b26a760e061d57072ec046b0b5747f51b2d4772bdd4f30f5edcdb",
+    "llm_analysis/output/sampled_patch_level_review/Addressed_openai-o3-mini_p=4.7(4)_based_Suggestion_openai-gpt-4.1_p=3.12(4)(f).csv": "ad2393df8662501f5209ef46902fbcc2121608342001b8db81f73139ec631e5d",
+    "llm_analysis/output/sampled_human_review/Addressed_openai-o3-mini_p=4.7(4)_based_Suggestion_openai-gpt-4.1_p=3.12(4)(f).csv": "ad955ad463b1d1d37b25a7341724e328db6baf135771cc474e30da64ebe3df45",
+    "llm_analysis/output/sampled_file_level_review/Addressed_openai-o3-mini_p=4.7(5)_based_Suggestion_openai-gpt-4.1_p=3.12(5)(f).csv": "f2d34faff818588ccb7d5bca8048ba47113a9ccd25a05c7bde5f65bf3cc5c75e",
+    "llm_analysis/output/sampled_patch_level_review/Addressed_openai-o3-mini_p=4.7(5)_based_Suggestion_openai-gpt-4.1_p=3.12(5)(f).csv": "c2625c810946a56ddf45dd3440a80dd9e7d589fcd244cf2a1fb2ac1255c72adc",
+    "llm_analysis/output/sampled_human_review/Addressed_openai-o3-mini_p=4.7(5)_based_Suggestion_openai-gpt-4.1_p=3.12(5)(f).csv": "99497a5488f4a8fbaf1056d2085909556f458abfdf4e3c002df67c2bc17ec105"
+  },
+  "annotations": {
+    "sha256": "5db206f500933b3fcd527708fbfb91628e59e79d7a33a90c3730483eff2ab90d",
+    "source_mean": {
+      "six_class": {
+        "accuracy": 0.8133333333333334,
+        "accuracy_paper": 0.861,
+        "accuracy_delta_pp": -4.766666666666664,
+        "macro_f1": 0.685810051430741,
+        "macro_f1_paper": 0.746,
+        "macro_f1_delta_pp": -6.018994856925897
+      },
+      "stage1_validity": {
+        "accuracy": 0.94,
+        "accuracy_paper": 0.945,
+        "accuracy_delta_pp": -0.5000000000000004,
+        "macro_f1": 0.9071697928685386,
+        "macro_f1_paper": 0.908,
+        "macro_f1_delta_pp": -0.08302071314614246
+      },
+      "stage2_addressing": {
+        "accuracy": 0.9073860727086533,
+        "accuracy_paper": 0.918,
+        "accuracy_delta_pp": -1.0613927291346692,
+        "macro_f1": 0.8945109790841499,
+        "macro_f1_paper": 0.885,
+        "macro_f1_delta_pp": 0.9510979084149884
+      },
+      "binary": {
+        "accuracy": 0.9133333333333333,
+        "accuracy_paper": 0.915,
+        "accuracy_delta_pp": -0.16666666666667052,
+        "macro_f1": 0.8989704282058105,
+        "macro_f1_paper": 0.898,
+        "macro_f1_delta_pp": 0.0970428205810503
+      }
+    },
+    "by_source": {
+      "file-level": {
+        "six_class": {
+          "n": 50,
+          "accuracy": 0.74,
+          "macro_f1": 0.625072796934866,
+          "labels": [
+            "General",
+            "None",
+            "Valid-Fully",
+            "Valid-Partially",
+            "Valid-Unaddressed"
+          ],
+          "per_class": {
+            "General": {
+              "precision": 0.8571428571428571,
+              "recall": 0.8,
+              "f1": 0.8275862068965518,
+              "support": 15
+            },
+            "None": {
+              "precision": 0.25,
+              "recall": 1.0,
+              "f1": 0.4,
+              "support": 1
+            },
+            "Valid-Fully": {
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "f1": 0.4,
+              "support": 2
+            },
+            "Valid-Partially": {
+              "precision": 0.6428571428571429,
+              "recall": 0.8181818181818182,
+              "f1": 0.7200000000000001,
+              "support": 11
+            },
+            "Valid-Unaddressed": {
+              "precision": 0.9333333333333333,
+              "recall": 0.6666666666666666,
+              "f1": 0.7777777777777778,
+              "support": 21
+            }
+          },
+          "confusion_matrix": [
+            [
+              12,
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              9,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              4,
+              14
+            ]
+          ]
+        },
+        "stage1_validity": {
+          "n": 50,
+          "accuracy": 0.92,
+          "macro_f1": 0.910873440285205,
+          "labels": [
+            "NonValid",
+            "Valid"
+          ],
+          "per_class": {
+            "NonValid": {
+              "precision": 0.8333333333333334,
+              "recall": 0.9375,
+              "f1": 0.8823529411764706,
+              "support": 16
+            },
+            "Valid": {
+              "precision": 0.96875,
+              "recall": 0.9117647058823529,
+              "f1": 0.9393939393939394,
+              "support": 34
+            }
+          },
+          "confusion_matrix": [
+            [
+              15,
+              1
+            ],
+            [
+              3,
+              31
+            ]
+          ]
+        },
+        "stage2_addressing": {
+          "n": 31,
+          "accuracy": 0.8709677419354839,
+          "macro_f1": 0.8708333333333333,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.7647058823529411,
+              "recall": 1.0,
+              "f1": 0.8666666666666666,
+              "support": 13
+            },
+            "Not-Addressed": {
+              "precision": 1.0,
+              "recall": 0.7777777777777778,
+              "f1": 0.8750000000000001,
+              "support": 18
+            }
+          },
+          "confusion_matrix": [
+            [
+              13,
+              0
+            ],
+            [
+              4,
+              14
+            ]
+          ]
+        },
+        "binary": {
+          "n": 50,
+          "accuracy": 0.92,
+          "macro_f1": 0.9047619047619047,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.7647058823529411,
+              "recall": 1.0,
+              "f1": 0.8666666666666666,
+              "support": 13
+            },
+            "Not-Addressed": {
+              "precision": 1.0,
+              "recall": 0.8918918918918919,
+              "f1": 0.9428571428571428,
+              "support": 37
+            }
+          },
+          "confusion_matrix": [
+            [
+              13,
+              0
+            ],
+            [
+              4,
+              33
+            ]
+          ]
+        }
+      },
+      "hunk-level": {
+        "six_class": {
+          "n": 50,
+          "accuracy": 0.8,
+          "macro_f1": 0.7469219219219219,
+          "labels": [
+            "General",
+            "None",
+            "Valid-Fully",
+            "Valid-Partially",
+            "Valid-Unaddressed",
+            "Valid-Uncertain"
+          ],
+          "per_class": {
+            "General": {
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75,
+              "support": 4
+            },
+            "None": {
+              "precision": 0.6,
+              "recall": 0.75,
+              "f1": 0.6666666666666665,
+              "support": 4
+            },
+            "Valid-Fully": {
+              "precision": 0.8,
+              "recall": 0.9411764705882353,
+              "f1": 0.8648648648648648,
+              "support": 17
+            },
+            "Valid-Partially": {
+              "precision": 0.25,
+              "recall": 1.0,
+              "f1": 0.4,
+              "support": 1
+            },
+            "Valid-Unaddressed": {
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8,
+              "support": 21
+            },
+            "Valid-Uncertain": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 3
+            }
+          },
+          "confusion_matrix": [
+            [
+              3,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              4,
+              1,
+              14,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              3
+            ]
+          ]
+        },
+        "stage1_validity": {
+          "n": 50,
+          "accuracy": 0.94,
+          "macro_f1": 0.8936924167257265,
+          "labels": [
+            "NonValid",
+            "Valid"
+          ],
+          "per_class": {
+            "NonValid": {
+              "precision": 0.7777777777777778,
+              "recall": 0.875,
+              "f1": 0.823529411764706,
+              "support": 8
+            },
+            "Valid": {
+              "precision": 0.975609756097561,
+              "recall": 0.9523809523809523,
+              "f1": 0.963855421686747,
+              "support": 42
+            }
+          },
+          "confusion_matrix": [
+            [
+              7,
+              1
+            ],
+            [
+              2,
+              40
+            ]
+          ]
+        },
+        "stage2_addressing": {
+          "n": 40,
+          "accuracy": 0.875,
+          "macro_f1": 0.8749218261413384,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.782608695652174,
+              "recall": 1.0,
+              "f1": 0.878048780487805,
+              "support": 18
+            },
+            "Not-Addressed": {
+              "precision": 1.0,
+              "recall": 0.7727272727272727,
+              "f1": 0.8717948717948718,
+              "support": 22
+            }
+          },
+          "confusion_matrix": [
+            [
+              18,
+              0
+            ],
+            [
+              5,
+              17
+            ]
+          ]
+        },
+        "binary": {
+          "n": 50,
+          "accuracy": 0.88,
+          "macro_f1": 0.8768472906403941,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571,
+              "support": 18
+            },
+            "Not-Addressed": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 32
+            }
+          },
+          "confusion_matrix": [
+            [
+              18,
+              0
+            ],
+            [
+              6,
+              26
+            ]
+          ]
+        }
+      },
+      "human": {
+        "six_class": {
+          "n": 50,
+          "accuracy": 0.9,
+          "macro_f1": 0.6854354354354354,
+          "labels": [
+            "General",
+            "None",
+            "Valid-Fully",
+            "Valid-Partially",
+            "Valid-Unaddressed",
+            "Valid-Uncertain"
+          ],
+          "per_class": {
+            "General": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "None": {
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "f1": 0.8333333333333334,
+              "support": 6
+            },
+            "Valid-Fully": {
+              "precision": 1.0,
+              "recall": 0.8974358974358975,
+              "f1": 0.945945945945946,
+              "support": 39
+            },
+            "Valid-Partially": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "support": 1
+            },
+            "Valid-Unaddressed": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "support": 1
+            },
+            "Valid-Uncertain": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 3
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              35,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              3
+            ]
+          ]
+        },
+        "stage1_validity": {
+          "n": 50,
+          "accuracy": 0.96,
+          "macro_f1": 0.9169435215946844,
+          "labels": [
+            "NonValid",
+            "Valid"
+          ],
+          "per_class": {
+            "NonValid": {
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571,
+              "support": 6
+            },
+            "Valid": {
+              "precision": 1.0,
+              "recall": 0.9545454545454546,
+              "f1": 0.9767441860465117,
+              "support": 44
+            }
+          },
+          "confusion_matrix": [
+            [
+              6,
+              0
+            ],
+            [
+              2,
+              42
+            ]
+          ]
+        },
+        "stage2_addressing": {
+          "n": 42,
+          "accuracy": 0.9761904761904762,
+          "macro_f1": 0.9377777777777778,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 1.0,
+              "recall": 0.9736842105263158,
+              "f1": 0.9866666666666666,
+              "support": 38
+            },
+            "Not-Addressed": {
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889,
+              "support": 4
+            }
+          },
+          "confusion_matrix": [
+            [
+              37,
+              1
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        "binary": {
+          "n": 50,
+          "accuracy": 0.94,
+          "macro_f1": 0.9153020892151327,
+          "labels": [
+            "Addressed",
+            "Not-Addressed"
+          ],
+          "per_class": {
+            "Addressed": {
+              "precision": 1.0,
+              "recall": 0.925,
+              "f1": 0.961038961038961,
+              "support": 40
+            },
+            "Not-Addressed": {
+              "precision": 0.7692307692307693,
+              "recall": 1.0,
+              "f1": 0.8695652173913044,
+              "support": 10
+            }
+          },
+          "confusion_matrix": [
+            [
+              37,
+              3
+            ],
+            [
+              0,
+              10
+            ]
+          ]
+        }
+      }
+    },
+    "pooled": {
+      "six_class": {
+        "n": 150,
+        "accuracy": 0.8133333333333334,
+        "macro_f1": 0.8014234393544738,
+        "labels": [
+          "General",
+          "None",
+          "Valid-Fully",
+          "Valid-Partially",
+          "Valid-Unaddressed",
+          "Valid-Uncertain"
+        ],
+        "per_class": {
+          "General": {
+            "precision": 0.75,
+            "recall": 0.7894736842105263,
+            "f1": 0.7692307692307692,
+            "support": 19
+          },
+          "None": {
+            "precision": 0.6,
+            "recall": 0.8181818181818182,
+            "f1": 0.6923076923076923,
+            "support": 11
+          },
+          "Valid-Fully": {
+            "precision": 0.896551724137931,
+            "recall": 0.896551724137931,
+            "f1": 0.896551724137931,
+            "support": 58
+          },
+          "Valid-Partially": {
+            "precision": 0.55,
+            "recall": 0.8461538461538461,
+            "f1": 0.6666666666666667,
+            "support": 13
+          },
+          "Valid-Unaddressed": {
+            "precision": 0.9354838709677419,
+            "recall": 0.6744186046511628,
+            "f1": 0.7837837837837838,
+            "support": 43
+          },
+          "Valid-Uncertain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            9,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            52,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            11,
+            0,
+            0
+          ],
+          [
+            3,
+            2,
+            4,
+            5,
+            29,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ]
+      },
+      "stage1_validity": {
+        "n": 150,
+        "accuracy": 0.94,
+        "macro_f1": 0.911620294599018,
+        "labels": [
+          "NonValid",
+          "Valid"
+        ],
+        "per_class": {
+          "NonValid": {
+            "precision": 0.8,
+            "recall": 0.9333333333333333,
+            "f1": 0.8615384615384616,
+            "support": 30
+          },
+          "Valid": {
+            "precision": 0.9826086956521739,
+            "recall": 0.9416666666666667,
+            "f1": 0.9617021276595745,
+            "support": 120
+          }
+        },
+        "confusion_matrix": [
+          [
+            28,
+            2
+          ],
+          [
+            7,
+            113
+          ]
+        ]
+      },
+      "stage2_addressing": {
+        "n": 113,
+        "accuracy": 0.911504424778761,
+        "macro_f1": 0.9032534246575342,
+        "labels": [
+          "Addressed",
+          "Not-Addressed"
+        ],
+        "per_class": {
+          "Addressed": {
+            "precision": 0.8831168831168831,
+            "recall": 0.9855072463768116,
+            "f1": 0.9315068493150684,
+            "support": 69
+          },
+          "Not-Addressed": {
+            "precision": 0.9722222222222222,
+            "recall": 0.7954545454545454,
+            "f1": 0.875,
+            "support": 44
+          }
+        },
+        "confusion_matrix": [
+          [
+            68,
+            1
+          ],
+          [
+            9,
+            35
+          ]
+        ]
+      },
+      "binary": {
+        "n": 150,
+        "accuracy": 0.9133333333333333,
+        "macro_f1": 0.9133294813102805,
+        "labels": [
+          "Addressed",
+          "Not-Addressed"
+        ],
+        "per_class": {
+          "Addressed": {
+            "precision": 0.8717948717948718,
+            "recall": 0.9577464788732394,
+            "f1": 0.9127516778523489,
+            "support": 71
+          },
+          "Not-Addressed": {
+            "precision": 0.9583333333333334,
+            "recall": 0.8734177215189873,
+            "f1": 0.913907284768212,
+            "support": 79
+          }
+        },
+        "confusion_matrix": [
+          [
+            68,
+            3
+          ],
+          [
+            10,
+            69
+          ]
+        ]
+      }
+    }
+  }
+}

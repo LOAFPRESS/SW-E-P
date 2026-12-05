@@ -1,7 +1,7 @@
 """Compare two annotation runs on the same gold set (A/B, or repeat stability).
 
 Both CSVs come from ``run.py annotate``.  The script prints, for each run, the
-same four views used in the paper (Stage-1 / Stage-2 / six-class / binary),
+four project diagnostics (three-class Stage-1 / four-class Stage-2 / six-class / binary),
 then the agreement between the two runs and the label transitions that make up
 the disagreement.
 

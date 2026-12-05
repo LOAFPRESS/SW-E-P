@@ -79,7 +79,7 @@
 
 SHAP Top-10（mean |SHAP|，正类）：
 
-| 排名 | 特征 | mean abs SHAP | 方向（mean SHAP） |
+| 排名 | 特征 | mean abs SHAP | 平均有符号 SHAP |
 | --- | --- | --- | --- |
 | 1 | Is_Human | 0.0422 | +0.0104 |
 | 2 | Trigger_auto | 0.0400 | +0.0088 |
@@ -129,18 +129,13 @@ Commit Del、Repo File Size、Comment Adds、Is File Level Action、LDA Topic 5�
 
 ## 6. 与论文的差异（对应 `docs/paper-deviations.md`）
 
-- **DEV-11**：附录的特征表只有 33 列，论文特征清单里的 10 个列在本表里**不存在**
-  （`Code_Total_Length`、`Comment_Changes`、`Commit_Accumulated_Changed_File_Count`、
-  `Commit_Accumulated_Total_Add_Line_Count`、`Commit_Accumulated_Total_Change_Line_Count`、
-  `File_Change_Line_Count`、`Repo_Total_File_Number`、`Repo_Total_PR_Number`、
-  `Thread_Companion_Count`、`Timeline_Index`）。我们的做法是**不做任何替代**：
-  `build_feature_matrix` 把这些列记进 `missing["numeric"]`，`rq3_report.md` 末尾原样列出，
-  特征数因此是 36 而不是论文清单的 46；准确率仍落在论文 ±0.2 pp 内，说明这 10 列贡献很小，
-  但**不能声称逐特征完全一致**（详见 `docs/paper-deviations.md` 的 DEV-11）。
+- **DEV-11** 论文由 45 个候选特征中选出 36 个，四组特征与 Table X 对照及本次重建验证见[模型报告](member-c-ml-analysis.md)。
 
 - **来源变量命名**：论文图里写作 "Is Action 3"，我们按 `Source_<action>` one-hot 实现，语义相同、字面不同。
 - **RF 超参**：附录未调参，我们也用默认值；论文也没有报告调参搜索结果，因此可比。
 - **SHAP 数值**：`interventional` + 5 折拼接，绝对值依赖种子；只用于**排序与方向**的定性比较。
+
+正类 SHAP 的方向性使用特征值和 SHAP 值之间的 Pearson 相关系数。重训后的相关系数和图见[模型报告](member-c-ml-analysis.md)。
 
 ## 7. 交接给杨弋驰
 
@@ -162,5 +157,5 @@ Commit Del、Repo File Size、Comment Adds、Is File Level Action、LDA Topic 5�
 ## 8. 下一步
 
 - [ ] 用我们重跑的 3879 条 LLM 标签（需要 API key）与附录标签做一致性对比，作为 RQ3 的敏感性分析。
-- [ ] 杨弋驰：基于本文档撰写 RQ3 小节 + 图注，把四条结论与 SHAP 排名对应起来。
-- [ ] W7 集成时把本模块接入 `run.py rq3` 子命令（当前是独立脚本，避免与标注流水线耦合）。
+- [x] RQ3 解释、分组采纳率与图注已收入[建模报告](member-c-ml-analysis.md)。
+- [x] `run.py rq3` 支持独立建模，`run.py rebuild` 支持从附录重建整份分析。

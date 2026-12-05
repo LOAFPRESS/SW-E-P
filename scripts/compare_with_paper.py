@@ -1,8 +1,9 @@
 """Compare an annotation run with the paper's Table VII (RQ2).
 
-The paper reports four views of the same run: Stage-1 (3 classes), Stage-2
-(4 classes), the combined 6-class label, and the binary "Valid-Addressed vs
-everything else" view -- each overall and per comment source.
+This diagnostic shows pooled project scores and published reference values.
+The project stage diagnostics use three and four classes. Table VII scores
+both stages as binary tasks and averages across comment sources. Use
+run.py rebuild --annotations for a comparison under the published protocol.
 
 Our CSV has the final six-class label plus the two stage labels, so every view
 can be rebuilt from it.  Gold Stage-1/Stage-2 labels are derived from the gold
@@ -134,7 +135,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         "binary": ["Addressed", "Not-Addressed"],
     }
 
-    print("| view | n | accuracy | macro-F1 | paper accuracy | paper macro-F1 |")
+    print("Project scores pool comments; Table VII averages sources and uses binary stage tasks.")
+    print("For matched evaluation, use run.py rebuild --annotations <CSV>.")
+    print("| view | n | accuracy | macro-F1 | paper accuracy (reference) | paper macro-F1 (reference) |")
     print("| --- | --- | --- | --- | --- | --- |")
     for view in ("stage1", "stage2", "six_class", "binary"):
         pairs = views[view]

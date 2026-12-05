@@ -172,36 +172,19 @@ DEV-xx | 类别（数据/方法/实现/环境） | 论文做法 → 本项目做
   human 889 行（Addressed 78.6%）、AI-only **2990** 行（Addressed **9.16%**），
   与论文的 2990 条 / 9.2% 完全对应。
 - **对我们的影响**：
-  - 150 条 gold 是**分层抽样**（两种来源各 50），不是 RQ3 的总体，47.3% 与 25.1% 并不矛盾；
+  - 150 条 gold 是**分层抽样**（三种来源各 50），不是 RQ3 的总体，47.3% 与 25.1% 并不矛盾；
     我们在 150 条上做六分类评估（RQ2）不受影响。
   - **RQ3 复现不必重建特征**：附录已给出论文用的输入
     `address_feature_matrix/_selected_reviews_with_features/reviews_contains_valid_by_LLM_lda_topics_selected.csv`
     （3879 行 × 33 列，含 6 个 LDA topic 概率）与标签 `labels/all_reviews_with_LLM_labels.csv`，
-    即论文 RF 的同一份数据。杨弋驰可直接用这两份文件对齐 88.6% / 0.846（150 条 gold）与
+    即论文 RF 的同一份数据。杨弋驰可直接用这两份文件对齐 88.6% / 0.846（3,879 条建模评论）与
     91.7% / 0.647（AI-only）两组结果。
   - 我们自己跑批产出的 3879 条 LLM 标签可以与附录这份标签做一致性对比，作为"prompt 移植是否成功"的量化证据。
 - **状态**：已澄清（2026-11-02），无需向组长追问口径；改由组长决定 RQ3 是用附录现成标签还是用我们的重跑标签。
 
-### DEV-11 · RQ3 特征表缺 10 列：36 个特征而非论文清单的 46 个
+### DEV-11 · Table X 最终模型的特征口径（已核对）
 
-- **类别**：数据（特征可用性）
-- **论文做法**：RQ3 的特征清单有 36 个特征，来自论文的特征工程脚本；附录提供了其中 33 列可直接取用的数值。
-- **本项目做法**：直接用附录 `_selected_reviews_with_features/reviews_contains_valid_by_LLM_lda_topics_selected.csv`
-  （3879 行 × 33 列）构建矩阵，**不做任何替代或插补**。以下 10 个论文特征在该表里不存在：
-  `Code_Total_Length`、`Comment_Changes`、`Commit_Accumulated_Changed_File_Count`、
-  `Commit_Accumulated_Total_Add_Line_Count`、`Commit_Accumulated_Total_Change_Line_Count`、
-  `File_Change_Line_Count`、`Repo_Total_File_Number`、`Repo_Total_PR_Number`、
-  `Thread_Companion_Count`、`Timeline_Index`。
-  `swep.features.build_feature_matrix` 把它们记进 `missing["numeric"]`，并在
-  `artifacts/rq3/*/rq3_report.md` 的 "Features that the input table does not provide" 段落原样列出。
-- **原因**：这些列需要从 GitHub API 的仓库/PR/时间线元数据重新采集，附录未随数据集发布（属于论文的原始爬取产物）。
-- **影响**：实际建模 36 个特征（repo 3 / modification 12 / textual 5 / action 10 / topic 6），
-  与论文报告的"36 个特征"数量一致、组成可能略有出入；实测 accuracy 0.8876 / macro-F1 0.8484
-  （论文 0.886 / 0.846），AI-only 0.9187 / 0.6553（论文 0.917 / 0.647），
-  差距均在 0.2 pp / 0.008 以内，说明缺失的 10 列对模型贡献很小，但**不能声称逐特征完全一致**。
-- **缓解/下一步**：若需要补齐，可从 `_data/` 的原始爬取数据重算其中若干列（如
-  `Commit_Accumulated_*`），再重跑 `scripts/run_rq3.py` 做敏感性对比；当前结论不依赖这些列。
-- **状态**：已记录（2026-11-05），随 W5 交付。
+论文从 45 个候选特征中筛出 36 个。Table X 按来源、仓库、修改和评论四组列出 10、3、12、11 个特征。模型使用分类编码，原表的物理列数和入模特征数含义不同。旧脚本还列出候选字段，其中部分未进入最终矩阵。AI-only 协议去除人类标记，并压缩两组哑变量，得到 33 个入模特征。重建过程、使用的 LDA 概率及验证见[特征与模型报告](member-c-ml-analysis.md)。
 
 ### DEV-12 · RQ3 用附录现成标签复现，尚未用我们重跑的标签做敏感性分析
 

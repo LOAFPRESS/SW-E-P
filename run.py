@@ -1,15 +1,15 @@
 #!/usr/bin/env python
 """Single entry point for the SW-E-P reproduction (REQ-1.13).
 
-For now this script exposes the LLM annotation stage only (Member B).  When the
-data/evaluation and feature stages are integrated, this file stays the only
-entry point and dispatches to the other modules.
+This entry point dispatches data validation, annotation, RQ3 modelling and
+the integrated reproduction commands.
 
 Typical use::
 
     python run.py validate-data -c config/config.yaml
     python run.py annotate -c config/config.yaml --limit 5 --write-report
     python run.py annotate -c config/config.yaml --provider openai --dry-run
+    python run.py rebuild --zenodo-root "../AIReviewActionAnalysis(Zenodo)"
 
 The script only manipulates ``sys.path`` so that the package under ``src/``
 works without being installed.

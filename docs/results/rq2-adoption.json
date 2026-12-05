@@ -1,0 +1,87 @@
+{
+  "inputs_sha256": {
+    "llm_analysis/input/reviews(llm_input)(consider_path).csv": "6ca4a7e0a6c6558163bf7a84104e827ad767c5086cc7a20150faeefca5dbe71b",
+    "llm_analysis/output/reviews(llm_input)(consider_path)/Suggestion_openai-gpt-4.1_p=3.12(1)(f).csv": "885cf2e2f93edc073cd3d0687bbdadd8d54656f38045c1ec61f6b0e57f31d6e9",
+    "llm_analysis/output/reviews(llm_input)(consider_path)/Addressed_openai-o3-mini_p=4.7(1)_based_Suggestion_openai-o3-mini_p=3.12(1)(f).csv": "dc810991134b0f18cbe544b70b3dc11cbbd13d84a0c37850c9670a651cc66cc6"
+  },
+  "overall": {
+    "n": 5652,
+    "labels": {
+      "None": 756,
+      "General": 941,
+      "Valid-Uncertain": 76,
+      "Valid-Unaddressed": 2906,
+      "Valid-Partially": 188,
+      "Valid-Fully": 785
+    },
+    "addressed": 973,
+    "addressed_rate": 0.1721514508138712
+  },
+  "by_source": {
+    "Human": {
+      "n": 1166,
+      "labels": {
+        "None": 185,
+        "General": 43,
+        "Valid-Uncertain": 49,
+        "Valid-Unaddressed": 190,
+        "Valid-Partially": 46,
+        "Valid-Fully": 653
+      },
+      "addressed": 699,
+      "addressed_rate": 0.5994854202401372
+    },
+    "aidar-freeed/ai-codereviewer": {
+      "n": 169,
+      "labels": {
+        "None": 6,
+        "General": 4,
+        "Valid-Uncertain": 4,
+        "Valid-Unaddressed": 144,
+        "Valid-Partially": 1,
+        "Valid-Fully": 10
+      },
+      "addressed": 11,
+      "addressed_rate": 0.0650887573964497
+    },
+    "anc95/ChatGPT-CodeReview": {
+      "n": 2831,
+      "labels": {
+        "None": 443,
+        "General": 701,
+        "Valid-Uncertain": 6,
+        "Valid-Unaddressed": 1562,
+        "Valid-Partially": 105,
+        "Valid-Fully": 14
+      },
+      "addressed": 119,
+      "addressed_rate": 0.04203461674320028
+    },
+    "coderabbitai/ai-pr-reviewer": {
+      "n": 713,
+      "labels": {
+        "None": 110,
+        "General": 53,
+        "Valid-Uncertain": 16,
+        "Valid-Unaddressed": 397,
+        "Valid-Partially": 30,
+        "Valid-Fully": 107
+      },
+      "addressed": 137,
+      "addressed_rate": 0.19214586255259467
+    },
+    "mattzcarey/code-review-gpt": {
+      "n": 773,
+      "labels": {
+        "None": 12,
+        "General": 140,
+        "Valid-Uncertain": 1,
+        "Valid-Unaddressed": 613,
+        "Valid-Partially": 6,
+        "Valid-Fully": 1
+      },
+      "addressed": 7,
+      "addressed_rate": 0.009055627425614488
+    }
+  }
+}

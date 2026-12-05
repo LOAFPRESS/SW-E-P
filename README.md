@@ -10,6 +10,18 @@
 
 复现一篇 TSE 2026 论文《Does AI Code Review Lead to Code Changes? A Case Study of GitHub Actions》中的 LLM 辅助实证分析框架：重建两阶段 LLM 标注流水线（评论分类 + 采纳判断），并用随机森林（Random Forest）+ SHAP 做可解释性分析。复用公开的 Zenodo 数据集与原始 prompt，无需重新采集数据。
 
+## 从 Zenodo 附录重建两项分工
+
+[英文实验报告](docs/replication-report.md) · [六页英文结果汇报](docs/group8-replication-briefing.pptx) · [尹捷睿分工：数据与评估](docs/member-a-data-evaluation.md) · [杨弋驰分工：建模与解释](docs/member-c-ml-analysis.md)
+
+安装 `requirements.txt` 的依赖后，在仓库根目录运行下列命令。默认读取相邻的 Zenodo 解压目录，重新生成结果的过程可离线运行。
+
+```powershell
+python run.py rebuild --zenodo-root "../AIReviewActionAnalysis(Zenodo)"
+```
+
+命令会在 `artifacts/rebuild/` 中打印本次完成目录。目录内含重建的 gold、逐来源评估、全量采纳统计、两套模型的五折结果及 SHAP 图。如需复核某次本地标注，可追加 `--annotations artifacts/deepseek-v21/annotations.csv`。
+
 ## 团队成员
 
 | 姓名 | 角色 | 模块 | 强项 |
@@ -125,19 +137,14 @@ prompt 迭代：`config/config.deepseek-v21.yaml` 用 `prompts/stage1_v2_1_guida
 两次运行都在 150 条 gold 上零失败跑完（v2 `config.deepseek.yaml`：262 次调用、$0.2401、15 分钟；
 v2.1 `config.deepseek-v21.yaml`：265 次调用、$0.2962、21 分钟）。与论文 Table VII 对照：
 
-| 视角 | v2（附录原文 prompt） | v2.1（+四条消歧规则） | 论文 |
+| 指标（准确率 / Macro-F1） | DeepSeek v2 | DeepSeek v2.1 | 论文 Table VII |
 | --- | --- | --- | --- |
-| Stage-1 | 87.3% / 74.8% | **91.3% / 80.8%** | 94.5% / 90.8% |
-| Stage-2 | 87.2% / 86.6% | 86.7% / 86.3% | 91.8% / 88.5% |
-| 六类 | 78.0% / 76.8% | **81.3% / 80.1%** | 86.1% / 74.6% |
-| 二分类 | **91.3% / 91.3%** | **91.3% / 91.3%** | 91.5% / 89.8% |
+| 第一阶段，有效建议 / 其他 | 90.7% / 86.4% | 94.0% / 90.7% | 94.5% / 90.8% |
+| 第二阶段，双方均判有效时的采纳二分类 | 91.2% / 89.0% | 90.7% / 89.5% | 91.8% / 88.5% |
+| 最终六类 | 78.0% / 67.2% | 81.3% / 68.6% | 86.1% / 74.6% |
+| 全部样本，采纳 / 其他 | 91.3% / 89.6% | 91.3% / 89.9% | 91.5% / 89.8% |
 
-二分类基本对齐（核心结论"是否被采纳"迁移成功），六分类差距集中在
-None/General/Valid-Unaddressed 的档位边界、以 file-level 为主；v2.1 把 file-level 六类从
-62.0% 提到 74.0%，但规则是看着这 150 条的错误写的（DEV-13，样本内、偏乐观）。
-细节、逐类 P/R/F1、A/B 转移表：[docs/rq2-results.md](docs/rq2-results.md)；
-`scripts/compare_with_paper.py`（对照论文）与 `scripts/compare_runs.py`（两次运行互比）可重打所有表。
-
+每种来源先独立计算，再对三种来源取等权平均。DeepSeek 各跑一次，论文汇总五次。两份提示词的六分类准确率相差 3.3 个百分点，v2.1 在这批样本上调过规则。[按来源评估](docs/member-a-data-evaluation.md) · [两份提示词的错误分析](docs/rq2-results.md)
 
 ## RQ3 模块（特征 + 随机森林 + SHAP）· W5–W6
 
@@ -172,7 +179,7 @@ None/General/Valid-Unaddressed 的档位边界、以 file-level 为主；v2.1 �
 - 论文四条实践结论的逐条核对：[docs/rq3-conclusions.md](docs/rq3-conclusions.md)
 - **换成我们自己的标签，RF 与 SHAP 还稳吗**：[docs/rq3-label-sensitivity.md](docs/rq3-label-sensitivity.md)
   （110 条重叠样本：标签一致率 92.7%、κ 0.835、SHAP 排序平均移动 3.78 位）
-- 特征可用性（缺 10 列）与"未用我们重跑标签"两条偏差：DEV-11 / DEV-12（见 docs/paper-deviations.md）
+- Table X 的 36 个入模特征和标签来源见 [DEV-11 / DEV-12](docs/paper-deviations.md)。
 
 ## 一键复现（W7–W8 集成）
 
@@ -190,7 +197,7 @@ None/General/Valid-Unaddressed 的档位边界、以 file-level 为主；v2.1 �
 ## 项目进度与交接
 
 计划书 8 周任务、仓库里实际有的东西、还空着的活：**[docs/project-status.md](docs/project-status.md)**。
-当前状态：W1–W6 的代码与结果均在仓库内，W7–W8 的报告正文仍待组长牵头。
+W7–W8 的集成结果、论文对照和外部效度讨论已收入[实验报告](docs/replication-report.md)。
 
 ## 有效性威胁
 

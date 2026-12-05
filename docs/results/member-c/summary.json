@@ -1,0 +1,950 @@
+{
+  "input_sha256": {
+    "address_feature_matrix/_all_review_with_features/all_reviews_with_features.csv": "fb0a8eaf87a44061e58a20529f5b49768bf35c4ae2e8b2841d971c83c95817f6",
+    "llm_analysis/output/reviews(llm_input)(consider_path)/Addressed_openai-o3-mini_p=4.7(1)_based_Suggestion_openai-o3-mini_p=3.12(1)(f).csv": "dc810991134b0f18cbe544b70b3dc11cbbd13d84a0c37850c9670a651cc66cc6",
+    "address_feature_matrix/_selected_reviews_with_features/reviews_contains_valid_by_LLM_lda_topics.csv": "888f7a2a71999b3b68b8aff276e2109d69cace4ec49c8fd8b68fe1861ba407ed"
+  },
+  "versions": {
+    "numpy": "1.24.4",
+    "pandas": "2.0.3",
+    "scikit-learn": "1.3.2",
+    "shap": "0.44.1",
+    "matplotlib": "3.7.5"
+  },
+  "resolution_counts": {
+    "2,0": 2906,
+    "1": 941,
+    "2,2": 785,
+    "0": 756,
+    "2,1": 188,
+    "2,-1": 76
+  },
+  "cohorts": {
+    "all_reviews": {
+      "rows": 3879,
+      "addressed": 973,
+      "cv": {
+        "n_splits": 5,
+        "random_state": 42,
+        "n_samples": 3879,
+        "n_features": 36,
+        "accuracy_mean": 0.8876,
+        "accuracy_std": 0.011,
+        "macro_f1_mean": 0.8484,
+        "macro_f1_std": 0.0136,
+        "predicted_distribution": {
+          "not_addressed": 2948,
+          "addressed": 931
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "n_train": 3103,
+            "n_test": 776,
+            "accuracy": 0.9059278350515464,
+            "macro_f1": 0.8697432713643524,
+            "predicted_positive": 173,
+            "actual_positive": 194
+          },
+          {
+            "fold": 2,
+            "n_train": 3103,
+            "n_test": 776,
+            "accuracy": 0.884020618556701,
+            "macro_f1": 0.8437374144180427,
+            "predicted_positive": 187,
+            "actual_positive": 195
+          },
+          {
+            "fold": 3,
+            "n_train": 3103,
+            "n_test": 776,
+            "accuracy": 0.8737113402061856,
+            "macro_f1": 0.831615120274914,
+            "predicted_positive": 193,
+            "actual_positive": 195
+          },
+          {
+            "fold": 4,
+            "n_train": 3103,
+            "n_test": 776,
+            "accuracy": 0.8814432989690721,
+            "macro_f1": 0.8391245955130113,
+            "predicted_positive": 183,
+            "actual_positive": 195
+          },
+          {
+            "fold": 5,
+            "n_train": 3104,
+            "n_test": 775,
+            "accuracy": 0.8929032258064517,
+            "macro_f1": 0.8575711479997963,
+            "predicted_positive": 195,
+            "actual_positive": 194
+          }
+        ]
+      },
+      "features": [
+        "Repo_Total_File_Size",
+        "Repo_Total_Issue_Number",
+        "Repo_Total_NonBot_Contributor_Number",
+        "Author_Is_Anonymous",
+        "Author_Is_Bot",
+        "Author_Past_Commit_Count",
+        "Commit_Accumulated_Total_Del_Line_Count",
+        "Commit_Base_Total_Line_Count",
+        "File_Add_Line_Count",
+        "File_Del_Line_Count",
+        "File_Base_Line_Count",
+        "Comment_Adds",
+        "Comment_Dels",
+        "Is_Programming_File",
+        "File_Depth",
+        "Text_Length",
+        "Has_Inline_Code",
+        "Has_Multiline_Code",
+        "Code_Text_Ratio",
+        "Cumulative_Prior_Text_Length",
+        "Trigger_auto",
+        "Trigger_manual",
+        "Model_gpt-3.5",
+        "Model_gpt-4",
+        "Is_Human",
+        "Is_File_Level_Action",
+        "Source_aidar-freeed/ai-codereviewer",
+        "Source_anc95/ChatGPT-CodeReview",
+        "Source_coderabbitai/ai-pr-reviewer",
+        "Source_mattzcarey/code-review-gpt",
+        "LDA_Topic_Prob_0",
+        "LDA_Topic_Prob_1",
+        "LDA_Topic_Prob_2",
+        "LDA_Topic_Prob_3",
+        "LDA_Topic_Prob_4",
+        "LDA_Topic_Prob_5"
+      ],
+      "groups": [
+        {
+          "group": "source",
+          "mean_abs_shap": 0.01530960742612136,
+          "sum_abs_shap": 0.1530960742612136,
+          "features": 10
+        },
+        {
+          "group": "textual",
+          "mean_abs_shap": 0.008756086289123093,
+          "sum_abs_shap": 0.09631694918035402,
+          "features": 11
+        },
+        {
+          "group": "modification",
+          "mean_abs_shap": 0.00674559081493125,
+          "sum_abs_shap": 0.080947089779175,
+          "features": 12
+        },
+        {
+          "group": "repo",
+          "mean_abs_shap": 0.01195067363437957,
+          "sum_abs_shap": 0.03585202090313871,
+          "features": 3
+        }
+      ],
+      "importance": [
+        {
+          "feature": "Is_Human",
+          "mean_abs_shap": 0.04218032952947509,
+          "mean_shap": 0.01036748144302482,
+          "rank": 1,
+          "pearson_r": 0.98791269928507
+        },
+        {
+          "feature": "Trigger_auto",
+          "mean_abs_shap": 0.04004161470194063,
+          "mean_shap": 0.008817135292026114,
+          "rank": 2,
+          "pearson_r": -0.9618727877937036
+        },
+        {
+          "feature": "Is_File_Level_Action",
+          "mean_abs_shap": 0.032272894012433495,
+          "mean_shap": 0.0014238856181768853,
+          "rank": 3,
+          "pearson_r": -0.9481321185825293
+        },
+        {
+          "feature": "Author_Past_Commit_Count",
+          "mean_abs_shap": 0.025148226890465357,
+          "mean_shap": 0.0015166366061940496,
+          "rank": 4,
+          "pearson_r": -0.7037273128520259
+        },
+        {
+          "feature": "Repo_Total_File_Size",
+          "mean_abs_shap": 0.01920193333371198,
+          "mean_shap": 0.0013914636525500048,
+          "rank": 5,
+          "pearson_r": 0.741086103361458
+        },
+        {
+          "feature": "Code_Text_Ratio",
+          "mean_abs_shap": 0.015421386808599261,
+          "mean_shap": 0.003009442137632367,
+          "rank": 6,
+          "pearson_r": 0.8776752369888531
+        },
+        {
+          "feature": "Text_Length",
+          "mean_abs_shap": 0.01255394290268022,
+          "mean_shap": 0.0029374661143675355,
+          "rank": 7,
+          "pearson_r": -0.28541149023038576
+        },
+        {
+          "feature": "LDA_Topic_Prob_2",
+          "mean_abs_shap": 0.011722156958600235,
+          "mean_shap": 0.0018755135440712883,
+          "rank": 8,
+          "pearson_r": 0.5056672437640616
+        },
+        {
+          "feature": "LDA_Topic_Prob_1",
+          "mean_abs_shap": 0.010778372634150402,
+          "mean_shap": 0.0007165400729451113,
+          "rank": 9,
+          "pearson_r": 0.3937894308497433
+        },
+        {
+          "feature": "Repo_Total_Issue_Number",
+          "mean_abs_shap": 0.010527041704305233,
+          "mean_shap": 0.00210317107243111,
+          "rank": 10,
+          "pearson_r": 0.6907218911072384
+        },
+        {
+          "feature": "Commit_Accumulated_Total_Del_Line_Count",
+          "mean_abs_shap": 0.010165571466935622,
+          "mean_shap": -1.1494147867131985e-05,
+          "rank": 11,
+          "pearson_r": -0.1333204460432815
+        },
+        {
+          "feature": "LDA_Topic_Prob_4",
+          "mean_abs_shap": 0.009960764846858162,
+          "mean_shap": 0.0008302757952518954,
+          "rank": 12,
+          "pearson_r": 0.43563893290064776
+        },
+        {
+          "feature": "File_Add_Line_Count",
+          "mean_abs_shap": 0.009190599982499171,
+          "mean_shap": 0.0011609971300298658,
+          "rank": 13,
+          "pearson_r": 0.4780456349084383
+        },
+        {
+          "feature": "Commit_Base_Total_Line_Count",
+          "mean_abs_shap": 0.009179732885466465,
+          "mean_shap": -0.00038336035892912515,
+          "rank": 14,
+          "pearson_r": 0.08232467151747135
+        },
+        {
+          "feature": "Source_coderabbitai/ai-pr-reviewer",
+          "mean_abs_shap": 0.008967733096434699,
+          "mean_shap": -0.0018979181733917447,
+          "rank": 15,
+          "pearson_r": 0.8678796494159672
+        },
+        {
+          "feature": "LDA_Topic_Prob_3",
+          "mean_abs_shap": 0.008602885435388745,
+          "mean_shap": 0.0018099300316495226,
+          "rank": 16,
+          "pearson_r": 0.3518482333679628
+        },
+        {
+          "feature": "Model_gpt-3.5",
+          "mean_abs_shap": 0.008556336165581152,
+          "mean_shap": 0.0014813136044867022,
+          "rank": 17,
+          "pearson_r": -0.863975941415172
+        },
+        {
+          "feature": "Source_anc95/ChatGPT-CodeReview",
+          "mean_abs_shap": 0.008555320955910332,
+          "mean_shap": 0.0014243971401799447,
+          "rank": 18,
+          "pearson_r": -0.6269843286788536
+        },
+        {
+          "feature": "Comment_Adds",
+          "mean_abs_shap": 0.008082054964340097,
+          "mean_shap": 0.0008267429656439213,
+          "rank": 19,
+          "pearson_r": 0.6016213149698506
+        },
+        {
+          "feature": "Cumulative_Prior_Text_Length",
+          "mean_abs_shap": 0.007953531502326885,
+          "mean_shap": 0.00032556443153128236,
+          "rank": 20,
+          "pearson_r": 0.5314045537603497
+        },
+        {
+          "feature": "LDA_Topic_Prob_5",
+          "mean_abs_shap": 0.007453964493689225,
+          "mean_shap": 0.0015486284918061798,
+          "rank": 21,
+          "pearson_r": 0.3871434795699838
+        },
+        {
+          "feature": "Model_gpt-4",
+          "mean_abs_shap": 0.006776928245404638,
+          "mean_shap": 0.0010752172863999709,
+          "rank": 22,
+          "pearson_r": -0.7443557998042335
+        },
+        {
+          "feature": "Repo_Total_NonBot_Contributor_Number",
+          "mean_abs_shap": 0.006123045865121497,
+          "mean_shap": 0.000933425652315639,
+          "rank": 23,
+          "pearson_r": 0.2670213082262745
+        },
+        {
+          "feature": "LDA_Topic_Prob_0",
+          "mean_abs_shap": 0.005815283104422082,
+          "mean_shap": 0.0008263295302985418,
+          "rank": 24,
+          "pearson_r": -0.11331647132701085
+        },
+        {
+          "feature": "File_Depth",
+          "mean_abs_shap": 0.005159260084748971,
+          "mean_shap": 0.0003105902196954383,
+          "rank": 25,
+          "pearson_r": 0.24003539595136064
+        },
+        {
+          "feature": "File_Base_Line_Count",
+          "mean_abs_shap": 0.005118892733520304,
+          "mean_shap": 0.00026849957326171116,
+          "rank": 26,
+          "pearson_r": 0.11868865065745911
+        },
+        {
+          "feature": "Source_mattzcarey/code-review-gpt",
+          "mean_abs_shap": 0.0045998918911889725,
+          "mean_shap": -0.000996507974856785,
+          "rank": 27,
+          "pearson_r": -0.9110318432230494
+        },
+        {
+          "feature": "Has_Multiline_Code",
+          "mean_abs_shap": 0.004349181825764039,
+          "mean_shap": 0.0005185522125613736,
+          "rank": 28,
+          "pearson_r": 0.7154780106214169
+        },
+        {
+          "feature": "File_Del_Line_Count",
+          "mean_abs_shap": 0.0038393216854123416,
+          "mean_shap": 0.0007602212311946281,
+          "rank": 29,
+          "pearson_r": 0.40680327229667845
+        },
+        {
+          "feature": "Comment_Dels",
+          "mean_abs_shap": 0.0036140754986286354,
+          "mean_shap": 4.4289436562906325e-05,
+          "rank": 30,
+          "pearson_r": 0.344062312390629
+        },
+        {
+          "feature": "Has_Inline_Code",
+          "mean_abs_shap": 0.0017054786678747764,
+          "mean_shap": 0.00014730559451124525,
+          "rank": 31,
+          "pearson_r": -0.4514270117729167
+        },
+        {
+          "feature": "Is_Programming_File",
+          "mean_abs_shap": 0.0013596557157776906,
+          "mean_shap": -5.15479862778881e-05,
+          "rank": 32,
+          "pearson_r": 0.13099845815880268
+        },
+        {
+          "feature": "Source_aidar-freeed/ai-codereviewer",
+          "mean_abs_shap": 0.0006220766574153584,
+          "mean_shap": 0.0001470735997640237,
+          "rank": 33,
+          "pearson_r": -0.6994013813892375
+        },
+        {
+          "feature": "Trigger_manual",
+          "mean_abs_shap": 0.000522949005429213,
+          "mean_shap": -0.00011108296587321948,
+          "rank": 34,
+          "pearson_r": -0.04122462291358203
+        },
+        {
+          "feature": "Author_Is_Anonymous",
+          "mean_abs_shap": 7.009310459922179e-05,
+          "mean_shap": 2.001942908563057e-05,
+          "rank": 35,
+          "pearson_r": -0.3976194606473871
+        },
+        {
+          "feature": "Author_Is_Bot",
+          "mean_abs_shap": 1.960476678112343e-05,
+          "mean_shap": 5.88299848753215e-06,
+          "rank": 36,
+          "pearson_r": 0.37755328888371353
+        }
+      ]
+    },
+    "ai_only": {
+      "rows": 2990,
+      "addressed": 274,
+      "cv": {
+        "n_splits": 5,
+        "random_state": 42,
+        "n_samples": 2990,
+        "n_features": 33,
+        "accuracy_mean": 0.9187,
+        "accuracy_std": 0.0062,
+        "macro_f1_mean": 0.6553,
+        "macro_f1_std": 0.0335,
+        "predicted_distribution": {
+          "not_addressed": 2887,
+          "addressed": 103
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "n_train": 2392,
+            "n_test": 598,
+            "accuracy": 0.9180602006688964,
+            "macro_f1": 0.6599236331139817,
+            "predicted_positive": 23,
+            "actual_positive": 54
+          },
+          {
+            "fold": 2,
+            "n_train": 2392,
+            "n_test": 598,
+            "accuracy": 0.9264214046822743,
+            "macro_f1": 0.6908834586466165,
+            "predicted_positive": 21,
+            "actual_positive": 55
+          },
+          {
+            "fold": 3,
+            "n_train": 2392,
+            "n_test": 598,
+            "accuracy": 0.9147157190635451,
+            "macro_f1": 0.6372524531668153,
+            "predicted_positive": 20,
+            "actual_positive": 55
+          },
+          {
+            "fold": 4,
+            "n_train": 2392,
+            "n_test": 598,
+            "accuracy": 0.9096989966555183,
+            "macro_f1": 0.6009786476868327,
+            "predicted_positive": 17,
+            "actual_positive": 55
+          },
+          {
+            "fold": 5,
+            "n_train": 2392,
+            "n_test": 598,
+            "accuracy": 0.9247491638795987,
+            "macro_f1": 0.6876849691863096,
+            "predicted_positive": 22,
+            "actual_positive": 55
+          }
+        ]
+      },
+      "features": [
+        "Repo_Total_File_Size",
+        "Repo_Total_Issue_Number",
+        "Repo_Total_NonBot_Contributor_Number",
+        "Author_Is_Anonymous",
+        "Author_Is_Bot",
+        "Author_Past_Commit_Count",
+        "Commit_Accumulated_Total_Del_Line_Count",
+        "Commit_Base_Total_Line_Count",
+        "File_Add_Line_Count",
+        "File_Del_Line_Count",
+        "File_Base_Line_Count",
+        "Comment_Adds",
+        "Comment_Dels",
+        "Is_Programming_File",
+        "File_Depth",
+        "Text_Length",
+        "Has_Inline_Code",
+        "Has_Multiline_Code",
+        "Code_Text_Ratio",
+        "Cumulative_Prior_Text_Length",
+        "Trigger_Is_Manual",
+        "Model_Is_GPT4",
+        "Is_File_Level_Action",
+        "Source_aidar-freeed/ai-codereviewer",
+        "Source_anc95/ChatGPT-CodeReview",
+        "Source_coderabbitai/ai-pr-reviewer",
+        "Source_mattzcarey/code-review-gpt",
+        "LDA_Topic_Prob_0",
+        "LDA_Topic_Prob_1",
+        "LDA_Topic_Prob_2",
+        "LDA_Topic_Prob_3",
+        "LDA_Topic_Prob_4",
+        "LDA_Topic_Prob_5"
+      ],
+      "groups": [
+        {
+          "group": "modification",
+          "mean_abs_shap": 0.006641557060341644,
+          "sum_abs_shap": 0.07969868472409973,
+          "features": 12
+        },
+        {
+          "group": "textual",
+          "mean_abs_shap": 0.0065201042107864236,
+          "sum_abs_shap": 0.07172114631865066,
+          "features": 11
+        },
+        {
+          "group": "source",
+          "mean_abs_shap": 0.005749491726324591,
+          "sum_abs_shap": 0.04024644208427214,
+          "features": 7
+        },
+        {
+          "group": "repo",
+          "mean_abs_shap": 0.0067332750318055,
+          "sum_abs_shap": 0.0201998250954165,
+          "features": 3
+        }
+      ],
+      "importance": [
+        {
+          "feature": "Author_Past_Commit_Count",
+          "mean_abs_shap": 0.021455114995115834,
+          "mean_shap": 0.0014147153499025626,
+          "rank": 1,
+          "pearson_r": -0.6749992961796509
+        },
+        {
+          "feature": "Source_coderabbitai/ai-pr-reviewer",
+          "mean_abs_shap": 0.01858650859656422,
+          "mean_shap": 0.0019937704491054696,
+          "rank": 2,
+          "pearson_r": 0.9208981535035167
+        },
+        {
+          "feature": "Code_Text_Ratio",
+          "mean_abs_shap": 0.012483825685752525,
+          "mean_shap": 0.0005822995483067252,
+          "rank": 3,
+          "pearson_r": 0.7790225075484483
+        },
+        {
+          "feature": "Commit_Accumulated_Total_Del_Line_Count",
+          "mean_abs_shap": 0.011489169023957515,
+          "mean_shap": 0.00032915740057114706,
+          "rank": 4,
+          "pearson_r": -0.17119210649372157
+        },
+        {
+          "feature": "Commit_Base_Total_Line_Count",
+          "mean_abs_shap": 0.011072881300521132,
+          "mean_shap": -0.0001202305147679963,
+          "rank": 5,
+          "pearson_r": 0.11320271937372287
+        },
+        {
+          "feature": "Repo_Total_File_Size",
+          "mean_abs_shap": 0.009811927335796477,
+          "mean_shap": 0.00042555362967948424,
+          "rank": 6,
+          "pearson_r": 0.3872070696882946
+        },
+        {
+          "feature": "Comment_Adds",
+          "mean_abs_shap": 0.009792228109139921,
+          "mean_shap": 0.0002348182898864452,
+          "rank": 7,
+          "pearson_r": 0.8217721299815969
+        },
+        {
+          "feature": "Is_File_Level_Action",
+          "mean_abs_shap": 0.00924200123240095,
+          "mean_shap": 0.0014348694519870633,
+          "rank": 8,
+          "pearson_r": -0.8910335462466347
+        },
+        {
+          "feature": "LDA_Topic_Prob_5",
+          "mean_abs_shap": 0.008775872008782284,
+          "mean_shap": 3.5894809891388836e-05,
+          "rank": 9,
+          "pearson_r": 0.6475660991908527
+        },
+        {
+          "feature": "LDA_Topic_Prob_1",
+          "mean_abs_shap": 0.007780437104235136,
+          "mean_shap": 0.0002462717774074871,
+          "rank": 10,
+          "pearson_r": 0.34697583926969544
+        },
+        {
+          "feature": "Cumulative_Prior_Text_Length",
+          "mean_abs_shap": 0.00762089633460513,
+          "mean_shap": 0.0006066461177952746,
+          "rank": 11,
+          "pearson_r": 0.6548354814347236
+        },
+        {
+          "feature": "LDA_Topic_Prob_4",
+          "mean_abs_shap": 0.007046061143371323,
+          "mean_shap": 0.000986421103221649,
+          "rank": 12,
+          "pearson_r": 0.4023021642389687
+        },
+        {
+          "feature": "File_Depth",
+          "mean_abs_shap": 0.00684084945749794,
+          "mean_shap": 0.00045848306296243787,
+          "rank": 13,
+          "pearson_r": 0.3269058391779945
+        },
+        {
+          "feature": "Text_Length",
+          "mean_abs_shap": 0.006548143263927923,
+          "mean_shap": 0.0006290021698330374,
+          "rank": 14,
+          "pearson_r": 0.11656861145347636
+        },
+        {
+          "feature": "Source_mattzcarey/code-review-gpt",
+          "mean_abs_shap": 0.0061477677610708254,
+          "mean_shap": 0.0004632535185013168,
+          "rank": 15,
+          "pearson_r": -0.8554905916623405
+        },
+        {
+          "feature": "Repo_Total_Issue_Number",
+          "mean_abs_shap": 0.006136680084839098,
+          "mean_shap": -0.0001360763541460998,
+          "rank": 16,
+          "pearson_r": -0.1766344229573212
+        },
+        {
+          "feature": "File_Add_Line_Count",
+          "mean_abs_shap": 0.005800212018525471,
+          "mean_shap": 0.0005441197332799386,
+          "rank": 17,
+          "pearson_r": 0.4738850279315649
+        },
+        {
+          "feature": "LDA_Topic_Prob_2",
+          "mean_abs_shap": 0.005716778183198679,
+          "mean_shap": 0.0002542268042425859,
+          "rank": 18,
+          "pearson_r": 0.6018201993791545
+        },
+        {
+          "feature": "LDA_Topic_Prob_3",
+          "mean_abs_shap": 0.005473584693849648,
+          "mean_shap": 0.00023652473266029027,
+          "rank": 19,
+          "pearson_r": 0.45615151146558863
+        },
+        {
+          "feature": "File_Base_Line_Count",
+          "mean_abs_shap": 0.005461862820446435,
+          "mean_shap": 0.00020883665562274162,
+          "rank": 20,
+          "pearson_r": 0.29055100621773905
+        },
+        {
+          "feature": "LDA_Topic_Prob_0",
+          "mean_abs_shap": 0.005456813302657405,
+          "mean_shap": -0.00020068910272743367,
+          "rank": 21,
+          "pearson_r": 0.10161974949048877
+        },
+        {
+          "feature": "Repo_Total_NonBot_Contributor_Number",
+          "mean_abs_shap": 0.004251217674780924,
+          "mean_shap": 0.0001262486467215144,
+          "rank": 22,
+          "pearson_r": 0.008969987918551215
+        },
+        {
+          "feature": "Has_Multiline_Code",
+          "mean_abs_shap": 0.0037867705204098667,
+          "mean_shap": -0.0003208528241568383,
+          "rank": 23,
+          "pearson_r": 0.4699084224871351
+        },
+        {
+          "feature": "Comment_Dels",
+          "mean_abs_shap": 0.0036782570198249246,
+          "mean_shap": -3.401669603868322e-05,
+          "rank": 24,
+          "pearson_r": 0.6069379830658835
+        },
+        {
+          "feature": "Model_Is_GPT4",
+          "mean_abs_shap": 0.0033922801600024255,
+          "mean_shap": 8.751842496815988e-05,
+          "rank": 25,
+          "pearson_r": 0.6642815186724672
+        },
+        {
+          "feature": "File_Del_Line_Count",
+          "mean_abs_shap": 0.003062438903388484,
+          "mean_shap": 0.0006173670402909968,
+          "rank": 26,
+          "pearson_r": 0.4334359262969938
+        },
+        {
+          "feature": "Source_anc95/ChatGPT-CodeReview",
+          "mean_abs_shap": 0.0014654311720161601,
+          "mean_shap": 0.00013489040449218885,
+          "rank": 27,
+          "pearson_r": 0.0813254716104031
+        },
+        {
+          "feature": "Trigger_Is_Manual",
+          "mean_abs_shap": 0.001177482351078043,
+          "mean_shap": 0.0003322407946207968,
+          "rank": 28,
+          "pearson_r": 0.8776245951738438
+        },
+        {
+          "feature": "Has_Inline_Code",
+          "mean_abs_shap": 0.0010319640778607452,
+          "mean_shap": 0.00011621607811314788,
+          "rank": 29,
+          "pearson_r": -0.313030111365157
+        },
+        {
+          "feature": "Is_Programming_File",
+          "mean_abs_shap": 0.0008917541917396439,
+          "mean_shap": -8.835500111650842e-06,
+          "rank": 30,
+          "pearson_r": -0.37555448667168106
+        },
+        {
+          "feature": "Source_aidar-freeed/ai-codereviewer",
+          "mean_abs_shap": 0.00023497081113951562,
+          "mean_shap": -2.6705821393006423e-05,
+          "rank": 31,
+          "pearson_r": -0.4364784484838324
+        },
+        {
+          "feature": "Author_Is_Bot",
+          "mean_abs_shap": 0.00011899664684811966,
+          "mean_shap": -3.224261614261109e-05,
+          "rank": 32,
+          "pearson_r": 0.5472013666140878
+        },
+        {
+          "feature": "Author_Is_Anonymous",
+          "mean_abs_shap": 3.492023709431084e-05,
+          "mean_shap": 1.5554228373842942e-05,
+          "rank": 33,
+          "pearson_r": -0.0825986079382488
+        }
+      ]
+    }
+  },
+  "strata": {
+    "overall": {
+      "rows": 3879,
+      "addressed": 973,
+      "rate": 0.2508378448053622
+    },
+    "comment_length": [
+      {
+        "bucket": "<= 120 chars",
+        "rows": 605,
+        "addressed": 413,
+        "rate": 0.6826446280991736
+      },
+      {
+        "bucket": "120-240 chars",
+        "rows": 465,
+        "addressed": 219,
+        "rate": 0.47096774193548385
+      },
+      {
+        "bucket": "240-480 chars",
+        "rows": 640,
+        "addressed": 119,
+        "rate": 0.1859375
+      },
+      {
+        "bucket": "> 480 chars",
+        "rows": 2169,
+        "addressed": 222,
+        "rate": 0.10235131396957123
+      }
+    ],
+    "code_snippets": {
+      "has_inline_code": {
+        "rows": 2425,
+        "addressed": 429,
+        "rate": 0.17690721649484537
+      },
+      "no_inline_code": {
+        "rows": 1454,
+        "addressed": 544,
+        "rate": 0.3741403026134801
+      },
+      "has_multiline_code": {
+        "rows": 1384,
+        "addressed": 442,
+        "rate": 0.319364161849711
+      },
+      "no_multiline_code": {
+        "rows": 2495,
+        "addressed": 531,
+        "rate": 0.21282565130260522
+      }
+    },
+    "trigger": {
+      "auto": {
+        "rows": 2886,
+        "addressed": 259,
+        "rate": 0.08974358974358974
+      },
+      "manual": {
+        "rows": 104,
+        "addressed": 15,
+        "rate": 0.14423076923076922
+      },
+      "human": {
+        "rows": 889,
+        "addressed": 699,
+        "rate": 0.7862767154105736
+      }
+    },
+    "granularity": {
+      "file-level": {
+        "rows": 2301,
+        "addressed": 126,
+        "rate": 0.054758800521512385
+      },
+      "hunk-level": {
+        "rows": 689,
+        "addressed": 148,
+        "rate": 0.21480406386066764
+      },
+      "human": {
+        "rows": 889,
+        "addressed": 699,
+        "rate": 0.7862767154105736
+      }
+    },
+    "ai_only": {
+      "overall": {
+        "rows": 2990,
+        "addressed": 274,
+        "rate": 0.09163879598662207
+      },
+      "comment_length": [
+        {
+          "bucket": "<= 120 chars",
+          "rows": 84,
+          "addressed": 7,
+          "rate": 0.08333333333333333
+        },
+        {
+          "bucket": "120-240 chars",
+          "rows": 217,
+          "addressed": 15,
+          "rate": 0.06912442396313365
+        },
+        {
+          "bucket": "240-480 chars",
+          "rows": 547,
+          "addressed": 52,
+          "rate": 0.09506398537477148
+        },
+        {
+          "bucket": "> 480 chars",
+          "rows": 2142,
+          "addressed": 200,
+          "rate": 0.09337068160597572
+        }
+      ],
+      "code_snippets": {
+        "has_inline_code": {
+          "rows": 2146,
+          "addressed": 219,
+          "rate": 0.10205032618825723
+        },
+        "no_inline_code": {
+          "rows": 844,
+          "addressed": 55,
+          "rate": 0.06516587677725119
+        },
+        "has_multiline_code": {
+          "rows": 1070,
+          "addressed": 162,
+          "rate": 0.15140186915887852
+        },
+        "no_multiline_code": {
+          "rows": 1920,
+          "addressed": 112,
+          "rate": 0.058333333333333334
+        }
+      },
+      "trigger": {
+        "auto": {
+          "rows": 2886,
+          "addressed": 259,
+          "rate": 0.08974358974358974
+        },
+        "manual": {
+          "rows": 104,
+          "addressed": 15,
+          "rate": 0.14423076923076922
+        }
+      },
+      "granularity": {
+        "file-level": {
+          "rows": 2301,
+          "addressed": 126,
+          "rate": 0.054758800521512385
+        },
+        "hunk-level": {
+          "rows": 689,
+          "addressed": 148,
+          "rate": 0.21480406386066764
+        }
+      },
+      "prior_commits_le_30": {
+        "rows": 218,
+        "addressed": 35
+      },
+      "prior_commits_gt_1013": {
+        "rows": 728,
+        "addressed": 24
+      },
+      "code_ratio_zero": {
+        "rows": 642,
+        "addressed": 27
+      },
+      "code_ratio_gt_0.52": {
+        "rows": 417,
+        "addressed": 96
+      }
+    }
+  }
+}

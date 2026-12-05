@@ -211,9 +211,12 @@ def markdown(payload):
     add("```")
     add("")
 
-    add("## RQ2 — the two annotation runs against the paper (accuracy / macro-F1)")
+    add("## RQ2 — pooled annotation diagnostics (accuracy / macro-F1)")
     add("")
-    add("| View | v2 | v2.1 | Paper |")
+    add("Project stage scores use three and four classes. The paper uses binary stage tasks")
+    add("and averages across sources. See docs/member-a-data-evaluation.md for matched comparisons.")
+    add("")
+    add("| View | v2 | v2.1 | Paper reference |")
     add("| --- | --- | --- | --- |")
     for view in ("stage1", "stage2", "six_class", "binary"):
         v2 = payload["ab"]["metrics"]["v2"].get(view) or {}

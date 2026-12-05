@@ -321,6 +321,6 @@ def run(args) -> int:
 
     written = write_report(report, args.output, dataset_meta=meta, plot=not args.no_plot)
     for path in written:
-        print("wrote %s" % os.path.relpath(path, repo_root()))
+        print("wrote %s" % path)
     return 0
 
