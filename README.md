@@ -146,6 +146,8 @@ v2.1 `config.deepseek-v21.yaml`：265 次调用、$0.2962、21 分钟）。与�
 
 每种来源先独立计算，再对三种来源取等权平均。DeepSeek 各跑一次，论文汇总五次。两份提示词的六分类准确率相差 3.3 个百分点，v2.1 在这批样本上调过规则。[按来源评估](docs/member-a-data-evaluation.md) · [两份提示词的错误分析](docs/rq2-results.md)
 
+安装依赖后，在仓库根目录运行 `python scripts/compare_with_paper.py` 即可离线重算上表和各来源的六分类结果。命令读取仓库随附的两份历史预测和 150 条人工标签。
+
 ## RQ3 模块（特征 + 随机森林 + SHAP）· W5–W6
 
 用附录给的同一份特征矩阵（3879 条 LLM 判 Valid 的评论 × 33 列）与标签，复现论文的
@@ -183,15 +185,14 @@ v2.1 `config.deepseek-v21.yaml`：265 次调用、$0.2962、21 分钟）。与�
 
 ## 一键复现（W7–W8 集成）
 
-复现入口汇总 RQ2 与 RQ3 的结果。首次克隆后，请先按[复现说明](docs/reproduction.md)准备 Zenodo 附录和历史标注文件。
+复现入口汇总 RQ2 与 RQ3 的结果。首次克隆后，按复现说明准备 Zenodo 附录，再用 `--recompute` 重训 RQ3。两套历史标注已随仓库发布。[复现说明](docs/reproduction.md)
 
 ```powershell
 .\.venv\Scripts\python.exe run.py reproduce              # 复用已有标注和 RQ3 指标，无 API 调用
 .\.venv\Scripts\python.exe run.py reproduce --recompute  # 再重训 RF + SHAP，1–3 min
 ```
 
-产物是 `artifacts/reproduction/report.md`（可直接粘进报告）与 `manifest.json`（git commit、
-包版本、两个输入文件的 sha256，加上同一批数字）。三种模式、覆盖哪些表、已知边界见
+产物包括 `artifacts/reproduction/report.md`、逐来源表 VII 指标 `rq2-paper.json`，以及记录 Git 提交、包版本和输入哈希的 `manifest.json`。三种模式、覆盖哪些表、已知边界见
 [docs/reproduction.md](docs/reproduction.md)。
 
 ## 项目进度与交接

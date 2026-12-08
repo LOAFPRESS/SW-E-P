@@ -82,4 +82,4 @@ Run the following command from the repository root after installing the pinned d
 python run.py rebuild --zenodo-root "../AIReviewActionAnalysis(Zenodo)"
 ```
 
-The command prints the completed directory under `artifacts/rebuild/`. It contains the reconstructed gold and per-run metrics in `data-evaluation/`, Table IX counts and input hashes in `rq2-adoption.json`, and the two retrained models’ metrics, SHAP arrays and figures in `ml-analysis/`. To reproduce the optional project comparison, add `--annotations artifacts/deepseek-v21/annotations.csv` using the historical project CSV. The standard run uses only the public release and makes no LLM calls.
+The command prints the completed directory under `artifacts/rebuild/`. It contains the reconstructed gold and per-run metrics in `data-evaluation/`, Table IX counts and input hashes in `rq2-adoption.json`, and the two retrained models’ metrics, SHAP arrays and figures in `ml-analysis/`. To include the historical DeepSeek comparison, add `--annotations data/predictions/deepseek-v2.1.csv`. To rescore both DeepSeek runs directly from the repository, run `python scripts/compare_with_paper.py`.

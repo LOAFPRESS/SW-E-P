@@ -132,12 +132,10 @@ $env:DEEPSEEK_API_KEY = "sk-..."     # 只在终端里，不要写进文件
     --no-cache --write-report --output-dir artifacts\deepseek-v21
 
 # 与论文对照 / 两次运行互相对照
-.\.venv\Scripts\python.exe scripts\compare_with_paper.py artifacts\deepseek-v21\annotations.csv
+.\.venv\Scripts\python.exe scripts\compare_with_paper.py
 .\.venv\Scripts\python.exe scripts\compare_runs.py `
     artifacts\deepseek-paper\annotations.csv artifacts\deepseek-v21\annotations.csv `
     --labels v2 v2.1 --json artifacts\rq2-ab.json
 ```
 
-`scripts/compare_with_paper.py` 会打印 §2.1 / §2.2 的两张表（论文数字写在脚本的
-`PAPER` 常量里，改论文版本时同步修改）；`scripts/compare_runs.py` 输出 §4.1 的
-对照表与转移矩阵（`--json` 会把全部数字落盘）。
+默认的论文对照命令使用仓库随附的 v2 和 v2.1 预测，计算 §2.1 的四项指标和 §2.2 的分来源六分类结果。可在命令末尾加 `--json scores.json` 保存每个来源的样本数、逐类指标和混淆矩阵。单独传入新的 `annotations.csv` 即可评估另一轮标注。两份提示词的逐条一致率与标签转移另见 `scripts/compare_runs.py`。

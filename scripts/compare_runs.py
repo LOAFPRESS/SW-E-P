@@ -196,20 +196,22 @@ def main(argv: Optional[List[str]] = None) -> int:
     }
     compared = agreement(rows_a, rows_b)
 
-    print("| view | n | %s acc | %s F1 | %s acc | %s F1 |" % (name_a, name_a, name_b, name_b))
-    print("| --- | --- | --- | --- | --- | --- |")
+    print("| view | %s n | %s acc | %s F1 | %s n | %s acc | %s F1 |" %
+          (name_a, name_a, name_a, name_b, name_b, name_b))
+    print("| --- | --- | --- | --- | --- | --- | --- |")
     for view in ("stage1", "stage2", "six_class", "binary"):
         left = metrics[name_a].get(view)
         right = metrics[name_b].get(view)
         if not left and not right:
             continue
         print(
-            "| %s | %s | %s | %s | %s | %s |"
+            "| %s | %d | %s | %s | %d | %s | %s |"
             % (
                 view,
-                int((left or right)["n"]),
+                int(left["n"]) if left else 0,
                 fmt(left["accuracy"]) if left else "-",
                 fmt(left["macro_f1"]) if left else "-",
+                int(right["n"]) if right else 0,
                 fmt(right["accuracy"]) if right else "-",
                 fmt(right["macro_f1"]) if right else "-",
             )

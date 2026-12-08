@@ -24,6 +24,8 @@ data/raw/
 data/processed/
 *.csv
 !data/samples/*.csv
+!data/predictions/deepseek-v2.csv
+!data/predictions/deepseek-v2.1.csv
 
 # Response cache and audit logs
 *.sqlite3

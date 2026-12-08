@@ -23,17 +23,15 @@
 - `_selected_reviews_with_features/reviews_contains_valid_by_LLM_lda_topics_selected.csv`
 - `labels/all_reviews_with_LLM_labels.csv`
 
-`artifacts/` 由 Git 忽略。要复用小组的历史跑批，请从保存了产物的机器复制以下文件，保持它们在 `SW-E-P/` 下的相对路径。
+从 GitHub 克隆仓库并准备好附录后，运行 `python run.py reproduce --recompute` 即可用随仓库发布的两份预测重建报告。只复核表 VII 时，运行 `python scripts/compare_with_paper.py` 即可，这一步仅需仓库内的数据。
 
 | 文件 | 何时需要 |
 | --- | --- |
-| `artifacts/deepseek-paper/annotations.csv` 和 `artifacts/deepseek-v21/annotations.csv` | 复用已有标注时。缺失时可用 `--rerun-llm` 生成新标注 |
+| `artifacts/deepseek-paper/annotations.csv` 和 `artifacts/deepseek-v21/annotations.csv` | 可选。每个版本优先使用本地完整标注，缺失时读取 `data/predictions/` 下相应版本的历史标签 |
 | `artifacts/rq3/all_reviews/rq3_metrics.json` 和 `artifacts/rq3/ai_only/rq3_metrics.json` | 复用已有 RQ3 指标时。缺失时可用 `--recompute` 本地重训 |
 | `artifacts/rq3/all_reviews/rq3_feature_importance.csv` | 可选。标签灵敏度分析用它加入与历史全量模型的排名对照 |
 
-如果只有两份历史标注 CSV，可用 `python run.py reproduce --recompute` 离线生成报告。
-两类产物都缺失时，准备好 API key 后可执行 `python run.py reproduce --recompute --rerun-llm`。
-入口会在开始运行前列出当前命令所缺的文件。仅需检查安装和数据加载时，可以运行 `python run.py validate-data -c config/config.gold150.yaml`。
+如需重新调用模型生成标注，显式添加 `--rerun-llm`。入口会在开始运行前列出所缺的文件。仅需检查安装和数据加载时，可以运行 `python run.py validate-data -c config/config.gold150.yaml`。
 
 ## 2. 产物
 
@@ -42,12 +40,13 @@
 | 文件 | 内容 |
 | --- | --- |
 | `report.md` | 可直接粘进报告的 Markdown：输入哈希、RQ2 四视角对照、分来源表、RQ3 指标与 SHAP 前十、四条结论的分组采纳率、标签灵敏度 |
-| `manifest.json` | 同一批数字的机器可读版本，含 git commit、Python 与包版本、两个输入文件的 sha256 |
+| `manifest.json` | 报告版本、Python 与包版本、gold、特征矩阵、RQ3 标签以及实际使用的两份标注文件的路径和 SHA-256 |
+| `rq2-paper.json` | 两份预测按表 VII 重算的逐来源指标、混淆矩阵、来源等权平均和样本覆盖情况 |
 | `rq2-ab.json` | `compare_runs.py` 的完整输出（两 run 的逐视角指标、一致率、标签转移表） |
 | `conclusions.json` | 四条结论的原始计数 |
 | `label-sensitivity.json` | 两套标签的一致率与 κ、两次 RF 指标、SHAP 名次移动 |
 
-`manifest.json` 里的 `commit` 与 SHA-256 可核对代码版本、gold 数据和特征矩阵。复核历史报告时还需使用相同的标注 CSV、RQ3 标签表和指标产物，并核对包版本。
+`report.md` 的表 VII 按文件级、代码块级和人工评论分别算分，再对三种来源等权平均。第二阶段只评估人工和模型均判为有效建议的评论，因此两个版本的分母可以不同。随后单列表格保留了小组诊断用的合并样本指标。
 
 ## 3. 它复现了哪些结论
 
@@ -67,8 +66,7 @@
 - **`--rerun-llm` 不可能逐位复现**：模型服务端的浮点累加与批次调度不受我们控制
   （DEV-04 只跑单次而非论文的五次，DEV-09 换成了 DeepSeek flash）。同配置重跑会出现
   少量标签翻转，这正是 `--repeat` 存在的理由。
-- **`report.md` 里的「论文」列是硬编码常量**（`PAPER` 字典，见脚本顶部）：它取自
-  Table VII 的全体平均，改动时请对照 `docs/rq2-results.md` 的引用页码。
+- `report.md` 的论文参照值来自表 VII。整体均值保存在 `src/swep/paper_evaluation.py`，分来源六分类参照值保存在 `scripts/compare_with_paper.py`。成员 A 的重建命令可独立复算论文归档的五次预测。
 - **四个结论的 AI-only 视图没有 human 行**：Human 本来就被过滤掉了；两个视图里
   file-level / hunk-level 的计数之所以在过滤后不变，是因为 Human 不属于这两类。
 

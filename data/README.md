@@ -54,8 +54,19 @@ C:\Users\刘思懿\Documents\软件工程\P1\AIReviewActionAnalysis(Zenodo)
 
 > ⚠️ 这里的 Addressed 47.3% 与论文 RQ3 描述的 25.1% 看似矛盾，实际是**不同总体**：论文的 25.1%
 > 是 RQ3 建模集（附录 `labels/all_reviews_with_LLM_labels.csv`，3879 条 LLM 判为 Valid 的评论，
-> 其中 973 条 Addressed = 25.08%）的比例；我们的 150 条是**分层抽样**（两种来源各 50）。
+> 其中 973 条 Addressed = 25.08%）的比例；我们的 150 条是**分层抽样**（三种来源各 50）。
 > 详见 `docs/paper-deviations.md` 的 **DEV-10**。做 RQ3 时请直接用附录那份 3879 行特征矩阵与标签。
+
+### 1.2 团队的历史 DeepSeek 预测
+
+`predictions/` 下两份 CSV 均从对应的本地 `annotations.csv` 按列导出，保留原顺序、评论 ID、来源、两个阶段的预测、最终标签和错误字段。每份文件含 150 条成功标注。原始文件的 SHA-256 可用于核对保存的跑批。
+
+| 导出文件 | 原始文件 | 原始文件 SHA-256 |
+| --- | --- | --- |
+| [deepseek-v2.csv](predictions/deepseek-v2.csv) | `artifacts/deepseek-paper/annotations.csv` | `42fdfba5d9b903fe1d34083e51321eeefedce740256122ca6eeed4fd56b3c43d` |
+| [deepseek-v2.1.csv](predictions/deepseek-v2.1.csv) | `artifacts/deepseek-v21/annotations.csv` | `5db206f500933b3fcd527708fbfb91628e59e79d7a33a90c3730483eff2ab90d` |
+
+在仓库根目录运行 `python scripts/compare_with_paper.py`，即可按 `comment_id` 与人工标签配对并复算两套预测。[评估结果](../docs/rq2-results.md)
 
 ## 2. 合成样例（仅冒烟用）
 

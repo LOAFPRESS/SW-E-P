@@ -10,7 +10,7 @@
 
 ```powershell
 python scripts/rebuild_data_evaluation.py --zenodo-root "../AIReviewActionAnalysis(Zenodo)" --output-dir artifacts/member-a
-python scripts/rebuild_data_evaluation.py --zenodo-root "../AIReviewActionAnalysis(Zenodo)" --output-dir artifacts/member-a-v21 --annotations artifacts/deepseek-v21/annotations.csv
+python scripts/rebuild_data_evaluation.py --zenodo-root "../AIReviewActionAnalysis(Zenodo)" --output-dir artifacts/member-a-v21 --annotations data/predictions/deepseek-v2.1.csv
 ```
 
 输出目录包含 `gold150.jsonl` 和 `data-evaluation.json`。JSON 的 `inputs` 记录使用的 53 个附录 CSV 的相对路径和 SHA-256。`rq1.by_action` 保留 16 个工具逐项计数，`archived_runs` 保留 5 次归档预测逐次、逐来源和合并样本的混淆矩阵及指标，`archived_mean` 对应表 VII 的 Avg. 行。提供团队预测后，`annotations` 另存该文件的 SHA-256 和同口径结果。

@@ -244,6 +244,8 @@ def main(argv=None):
     parser.add_argument("--features", default=None)
     parser.add_argument("--labels", default=None)
     parser.add_argument("--annotations", default=str(DEFAULT_ANNOTATIONS))
+    parser.add_argument("--full-ranking", type=Path, default=DEFAULT_FULL_RUN,
+                        help="optional feature importance CSV from the full 3,879-row run")
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT))
     parser.add_argument("--n-splits", type=int, default=5)
     parser.add_argument("--random-state", type=int, default=42)
@@ -289,8 +291,8 @@ def main(argv=None):
         shift["second"] = second["labels"]
         payload["rank_shifts"].append(shift)
 
-    if DEFAULT_FULL_RUN.exists():
-        full = pd.read_csv(DEFAULT_FULL_RUN).head(10)["feature"].tolist()
+    if args.full_ranking.is_file():
+        full = pd.read_csv(args.full_ranking).head(10)["feature"].tolist()
         for run in payload["runs"]:
             shift = rank_distance(run["ranking"], full)
             shift["first"] = run["labels"]

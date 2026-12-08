@@ -103,6 +103,7 @@ def test_missing_reproduction_inputs(module, tmp_path, monkeypatch, capsys, flag
     monkeypatch.setattr(module, "LABELS", tmp_path / "labels.csv")
     monkeypatch.setattr(module, "RUN_V2", tmp_path / "deepseek-paper")
     monkeypatch.setattr(module, "RUN_V21", tmp_path / "deepseek-v21")
+    monkeypatch.setattr(module, "PREDICTIONS", tmp_path / "predictions")
     monkeypatch.setattr(module, "RQ3_ALL", tmp_path / "all_reviews")
     monkeypatch.setattr(module, "RQ3_AI", tmp_path / "ai_only")
     monkeypatch.setattr(module, "OUT", tmp_path / "reproduction")
@@ -115,9 +116,20 @@ def test_missing_reproduction_inputs(module, tmp_path, monkeypatch, capsys, flag
     assert str(module.FEATURES) in stderr
     assert str(module.LABELS) in stderr
     assert str(module.GOLD) not in stderr
-    for run_dir in (module.RUN_V2, module.RUN_V21):
-        assert (str(run_dir / "annotations.csv") in stderr) == ("--rerun-llm" not in flags)
+    for name in ("deepseek-v2.csv", "deepseek-v2.1.csv"):
+        assert (str(module.PREDICTIONS / name) in stderr) == ("--rerun-llm" not in flags)
     for run_dir in (module.RQ3_ALL, module.RQ3_AI):
         assert (str(run_dir / "rq3_metrics.json") in stderr) == ("--recompute" not in flags)
     assert "docs/reproduction.md" in stderr
     assert not module.OUT.exists()
+
+
+def test_reproduction_uses_local_labels_first_and_writes_reruns_locally(module, tmp_path, monkeypatch):
+    monkeypatch.setattr(module, "RUN_V2", tmp_path / "local-v2")
+    monkeypatch.setattr(module, "RUN_V21", tmp_path / "local-v21")
+    monkeypatch.setattr(module, "PREDICTIONS", tmp_path / "predictions")
+    module.RUN_V21.mkdir()
+    v21 = module.RUN_V21 / "annotations.csv"
+    v21.touch()
+    assert module.annotation_paths(False) == [module.PREDICTIONS / "deepseek-v2.csv", v21]
+    assert module.annotation_paths(True) == [module.RUN_V2 / "annotations.csv", v21]

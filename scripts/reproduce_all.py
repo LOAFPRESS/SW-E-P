@@ -7,8 +7,8 @@ Run the bundle with either or both optional steps:
     python scripts/reproduce_all.py --recompute    # + rerun the random forest (minutes)
     python scripts/reproduce_all.py --rerun-llm    # + rerun both annotation batches (money)
 
-The default mode uses existing annotation CSVs and RQ3 metrics from
-``artifacts/``. It validates the gold dataset, compares annotations, and runs
+The default mode uses local annotation CSVs when available, falling back to
+the tracked labels in ``data/predictions/``. It reads saved RQ3 metrics, validates the gold dataset, and runs
 the four-claims and label sensitivity analyses using the Zenodo feature and
 label tables. The default mode and ``--recompute`` make no model API calls.
 See ``docs/reproduction.md`` for the files to prepare after cloning.
@@ -46,17 +46,19 @@ FEATURES = (
 LABELS = ZENODO_RQ3 / "labels" / "all_reviews_with_LLM_labels.csv"
 RUN_V2 = ARTIFACTS / "deepseek-paper"
 RUN_V21 = ARTIFACTS / "deepseek-v21"
+PREDICTIONS = REPO / "data" / "predictions"
 RQ3_ALL = ARTIFACTS / "rq3" / "all_reviews"
 RQ3_AI = ARTIFACTS / "rq3" / "ai_only"
 RQ3_CONCLUSIONS = ARTIFACTS / "rq3" / "conclusions.json"
 AB_JSON = ARTIFACTS / "rq2-ab.json"
 
-PAPER = {  # Table VII of the paper, accuracy / macro-F1
-    "stage1": (0.945, 0.908),
-    "stage2": (0.918, 0.885),
-    "six_class": (0.861, 0.746),
-    "binary": (0.915, 0.898),
-}
+
+def annotation_paths(rerun_llm):
+    paths = []
+    for directory, name in ((RUN_V2, "deepseek-v2.csv"), (RUN_V21, "deepseek-v2.1.csv")):
+        local = directory / "annotations.csv"
+        paths.append(local if rerun_llm or local.is_file() else PREDICTIONS / name)
+    return paths
 
 
 def python():
@@ -137,22 +139,19 @@ def step_validate():
     return run(["run.py", "validate-data", "-c", "config/config.gold150.yaml", "--quiet"])
 
 
-def step_ab(json_path):
+def step_ab(annotations, json_path):
     table = run([
         "scripts/compare_runs.py",
-        str(RUN_V2 / "annotations.csv"),
-        str(RUN_V21 / "annotations.csv"),
+        *map(str, annotations), "--gold", str(GOLD),
         "--labels", "v2", "v2.1",
         "--json", str(json_path),
     ])
     return table, json_load(json_path)
 
 
-def step_paper(csv_path):
-    """The table printed by compare_with_paper, minus its one-line dict dump."""
-    text = run(["scripts/compare_with_paper.py", str(csv_path)])
-    return "\n".join(line for line in text.splitlines()
-                     if not line.startswith("binary detail:"))
+def step_paper(annotations, json_path):
+    return run(["scripts/compare_with_paper.py", *map(str, annotations), "--gold", str(GOLD),
+                "--labels", "v2", "v2.1", "--json", str(json_path)])
 
 
 def step_conclusions(json_path):
@@ -177,10 +176,11 @@ def step_rerun_llm():
     run(["run.py", "annotate", "-c", "config/config.deepseek-v21.yaml", "--write-report"])
 
 
-def step_sensitivity(json_path):
+def step_sensitivity(annotations, full_ranking, json_path):
     """Label sensitivity (DEV-12): two tiny random forests, a few seconds."""
     run([
         "scripts/rq3_label_sensitivity.py",
+        "--annotations", str(annotations), "--full-ranking", str(full_ranking),
         "--json", str(json_path),
     ])
     return json_load(json_path)
@@ -211,22 +211,23 @@ def markdown(payload):
     add("```")
     add("")
 
-    add("## RQ2 — pooled annotation diagnostics (accuracy / macro-F1)")
+    add("## RQ2 — Table VII (accuracy / macro-F1)")
     add("")
-    add("Project stage scores use three and four classes. The paper uses binary stage tasks")
-    add("and averages across sources. See docs/member-a-data-evaluation.md for matched comparisons.")
+    add(payload["paper_table"].strip())
     add("")
-    add("| View | v2 | v2.1 | Paper reference |")
-    add("| --- | --- | --- | --- |")
+    add("### Pooled annotation diagnostics")
+    add("")
+    add("These project diagnostics pool the comments and use three Stage-1 and four Stage-2 classes.")
+    add("")
+    add("| View | v2 | v2.1 |")
+    add("| --- | --- | --- |")
     for view in ("stage1", "stage2", "six_class", "binary"):
         v2 = payload["ab"]["metrics"]["v2"].get(view) or {}
         v21 = payload["ab"]["metrics"]["v2.1"].get(view) or {}
-        paper = PAPER[view]
-        add("| %s | %s / %s | %s / %s | %s / %s |" % (
+        add("| %s | %s / %s | %s / %s |" % (
             view,
             pct(v2.get("accuracy")), pct(v2.get("macro_f1")),
             pct(v21.get("accuracy")), pct(v21.get("macro_f1")),
-            pct(paper[0]), pct(paper[1]),
         ))
     add("")
     agreement = payload["ab"]["agreement"]
@@ -235,13 +236,6 @@ def markdown(payload):
             agreement["shared"] - agreement["changed"], agreement["shared"],
             100.0 * agreement["agreement_rate"], agreement["stage1_changed"]))
     add("")
-    add("### Per source, v2.1")
-    add("")
-    add("```")
-    add(payload["paper_table"].strip())
-    add("```")
-    add("")
-
     add("## RQ3 — random forest and SHAP")
     add("")
     add("| Run | Rows | Features | Accuracy | Macro-F1 |")
@@ -326,9 +320,10 @@ def main(argv=None):
                         help="rerun both annotation batches (needs DEEPSEEK_API_KEY)")
     args = parser.parse_args(argv)
 
+    annotations = annotation_paths(args.rerun_llm)
     required = [GOLD, FEATURES, LABELS]
     if not args.rerun_llm:
-        required.extend([RUN_V2 / "annotations.csv", RUN_V21 / "annotations.csv"])
+        required.extend(annotations)
     if not args.recompute:
         required.extend([RQ3_ALL / "rq3_metrics.json", RQ3_AI / "rq3_metrics.json"])
     missing = [str(path) for path in required if not path.is_file()]
@@ -349,10 +344,11 @@ def main(argv=None):
     validate = step_validate()
 
     print("comparing the two prompts ...")
-    ab_table, ab = step_ab(OUT / "rq2-ab.json")
+    ab_table, ab = step_ab(annotations, OUT / "rq2-ab.json")
 
     print("comparing against the paper ...")
-    paper_table = step_paper(RUN_V21 / "annotations.csv")
+    paper_json = OUT / "rq2-paper.json"
+    paper_table = step_paper(annotations, paper_json)
 
     print("checking the four claims ...")
     conclusions = step_conclusions(OUT / "conclusions.json")
@@ -361,18 +357,24 @@ def main(argv=None):
     rq3_all_path, rq3_ai_path = step_rq3(args.recompute)
 
     print("checking the label sensitivity ...")
-    sensitivity = step_sensitivity(OUT / "label-sensitivity.json")
+    full_ranking = rq3_all_path.with_name("rq3_feature_importance.csv")
+    sensitivity = step_sensitivity(annotations[1], full_ranking, OUT / "label-sensitivity.json")
+    with GOLD.open(encoding="utf-8-sig") as handle:
+        gold_rows = sum(1 for line in handle if line.strip())
 
     payload = {
         "generated_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "commit": git_commit(),
         "versions": versions(),
         "inputs": [
-            {"name": "data/gold150.jsonl", "rows": _count_rows(GOLD) + 1,
+            {"name": "data/gold150.jsonl", "rows": gold_rows,
              "sha256": sha256(GOLD)},
             {"name": "address_feature_matrix/.../lda_topics_selected.csv",
              "rows": _count_rows(FEATURES), "sha256": sha256(FEATURES)},
-        ],
+            {"name": "address_feature_matrix/labels/all_reviews_with_LLM_labels.csv",
+             "rows": _count_rows(LABELS), "sha256": sha256(LABELS)},
+        ] + [{"name": path.relative_to(REPO).as_posix(), "rows": _count_rows(path),
+              "sha256": sha256(path)} for path in annotations],
         "validate": validate,
         "ab": ab,
         "paper_table": paper_table,
@@ -386,6 +388,7 @@ def main(argv=None):
             "rq3_all": str(rq3_all_path),
             "rq3_ai": str(rq3_ai_path),
             "ab": str(OUT / "rq2-ab.json"),
+            "paper": str(paper_json),
             "conclusions": str(OUT / "conclusions.json"),
             "label_sensitivity": str(OUT / "label-sensitivity.json"),
         },
@@ -396,6 +399,10 @@ def main(argv=None):
     (OUT / "report.md").write_text(markdown(payload), encoding="utf-8")
 
     print("")
+    print("Table VII comparison (accuracy / macro-F1)")
+    print(paper_table)
+    print("")
+    print("Pooled annotation diagnostics")
     print(ab_table)
     print("")
     print("wrote %s" % (OUT / "report.md"))
