@@ -12,6 +12,8 @@
 
 ## 从 Zenodo 附录重建两项分工
 
+项目答辩材料涵盖三个研究问题、三人分工与工程验收。英文 PPT 的每页均附中文演讲者备注，排练时可使用独立讲稿。[中文总结报告](docs/final/Group8-Final-Report-ZH.docx) · [英文汇报 PPT](docs/final/Group8-Final-Review-EN.pptx) · [逐页中文讲稿](docs/final/Group8-Presenter-Script-ZH.docx)
+
 准备好相邻的 Zenodo 附录和 Python 依赖后，直接运行 `python run.py`。默认命令用随仓库保存的 v2.1 预测重建评估和两套模型，在新的完成目录内输出 `data-evaluation/scored-annotations.csv`、`data-evaluation/table-vii.csv` 和 `ml-analysis/` 下的 SHAP 图。在线生成新预测使用 `python run.py annotate`。小组需求分析总稿、答辩 PPT 和中文讲稿见 [Task 3 交付目录](docs/task3)。
 
 [英文实验报告](docs/replication-report.md) · [六页英文结果汇报](docs/group8-replication-briefing.pptx) · [尹捷睿分工：数据与评估](docs/member-a-data-evaluation.md) · [杨弋驰分工：建模与解释](docs/member-c-ml-analysis.md)

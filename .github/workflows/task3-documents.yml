@@ -5,6 +5,8 @@ on:
     paths:
       - 'docs/task3/*.docx'
       - 'docs/task3/*.pptx'
+      - 'docs/final/*.docx'
+      - 'docs/final/*.pptx'
       - '.github/workflows/task3-documents.yml'
   workflow_dispatch:
 
@@ -23,7 +25,7 @@ jobs:
       - name: Export report, speaker notes and slides
         run: |
           mkdir -p rendered
-          for source in docs/task3/*.docx docs/task3/*.pptx; do
+          for source in docs/task3/*.docx docs/task3/*.pptx docs/final/*.docx docs/final/*.pptx; do
             libreoffice --headless --convert-to pdf --outdir rendered "$source"
             name=$(basename "$source")
             test -s "rendered/${name%.*}.pdf"
