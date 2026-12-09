@@ -138,6 +138,8 @@
       "comments": 22326
     },
     "customized": 147,
+    "validated_unique_comment_urls": 22326,
+    "repository_name_differs_from_url": 12,
     "mature_without_activity": 66,
     "zero_config_changes": 68,
     "mean_config_changes": 4.022471910112359,
@@ -4207,6 +4209,12 @@
     "llm_analysis/output/sampled_file_level_review/Addressed_openai-o3-mini_p=4.7(5)_based_Suggestion_openai-gpt-4.1_p=3.12(5)(f).csv": "f2d34faff818588ccb7d5bca8048ba47113a9ccd25a05c7bde5f65bf3cc5c75e",
     "llm_analysis/output/sampled_patch_level_review/Addressed_openai-o3-mini_p=4.7(5)_based_Suggestion_openai-gpt-4.1_p=3.12(5)(f).csv": "c2625c810946a56ddf45dd3440a80dd9e7d589fcd244cf2a1fb2ac1255c72adc",
     "llm_analysis/output/sampled_human_review/Addressed_openai-o3-mini_p=4.7(5)_based_Suggestion_openai-gpt-4.1_p=3.12(5)(f).csv": "99497a5488f4a8fbaf1056d2085909556f458abfdf4e3c002df67c2bc17ec105"
+  },
+  "archived_stability": {
+    "runs": 5,
+    "records": 150,
+    "identical_six_class_labels": 125,
+    "agreement": 0.8333333333333334
   },
   "annotations": {
     "sha256": "5db206f500933b3fcd527708fbfb91628e59e79d7a33a90c3730483eff2ab90d",

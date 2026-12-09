@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 from swep.cli import _with_default_command
 from swep.data import load_dataset
@@ -7,7 +8,6 @@ from swep.data import load_dataset
 def test_default_rebuild_selects_archived_predictions_and_preserves_annotation_flags():
     args = _with_default_command([])
     assert args[:2] == ["rebuild", "--annotations"]
-    from pathlib import Path
     assert Path(args[2]).is_file()
     assert _with_default_command(["--limit", "1"]) == ["annotate", "--limit", "1"]
 

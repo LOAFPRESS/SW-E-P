@@ -57,6 +57,8 @@ python scripts/rebuild_data_evaluation.py --zenodo-root "../AIReviewActionAnalys
 
 在 150 条合并样本上，DeepSeek 正确识别 68/71 条已采纳评论，还将 10/79 条未采纳评论判为已采纳。已采纳类的精确率为 87.2%，召回率为 95.8%。`annotations.pooled.six_class.per_class` 给出全部六类的精确率、召回率、F1 和真实支持数。v2.1 的规则曾参考这 150 条样本，表内结果用于核算历史批次，独立样本上的表现仍待验证。
 
+逐条对齐作者五轮的六分类预测后，150 条中有 125 条五次标签完全一致，25 条至少变化一次。此一致率 83.3% 描述作者归档的模型组合。小组 DeepSeek 两个不同版本的提示词各保留了一次预测。
+
 ## 5. 验收
 
 新建金标与作者的五份预测逐轮一一对齐。归档预测的四组平均指标在论文展示的一位小数精度上全部吻合。回归测试覆盖一次性迭代器的键集合比对、重复仓库、缺失的活动映射、条件分母和按来源平均与合并计分的差异。可在仓库根目录运行 `python -m pytest -q tests/test_data_evaluation_rebuild.py`。[测试代码](../tests/test_data_evaluation_rebuild.py)

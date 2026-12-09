@@ -1,5 +1,7 @@
 # 一条命令复现全部数字
 
+按提案验收默认入口时，安装依赖并把附录解压到仓库旁，执行 `python run.py`。运行结束会打印新的完成目录。打开其中的 `data-evaluation/scored-annotations.csv` 可查看 150 条人工标签与保存的 DeepSeek v2.1 预测，`data-evaluation/table-vii.csv` 列出两组四项评估，`ml-analysis/` 提供两套重训模型的 SHAP 图。该模式可以离线运行。显式指定 `annotate` 可运行新的标注批次。
+
 `scripts/reproduce_all.py` 把仓库里散在四个地方的数字收进同一个出口，避免写报告时
 从五份文档里各抄一行、抄错一个小数点。
 

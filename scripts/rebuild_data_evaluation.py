@@ -165,6 +165,7 @@ def run(root, output, annotations=None):
     gold_info = {key: gold[key] for key in ("count", "per_source", "labels", "deleted_file_rows", "duplicate_comment_ids")}
     gold_info["missing_subsequent_changes"] = sum(not r.subsequent_changes for r in records)
     archive = []
+    repeated_labels = {record.comment_id: [] for record in records}
     for index in range(1, 6):
         predictions = {}
         for source, stem, _ in SAMPLES:
@@ -178,7 +179,12 @@ def run(root, output, annotations=None):
                     raise ValueError("Unknown prediction code %r in %s" % (code, filename))
                 predictions[parse_comment_url(url)[2]] = GOLD_LABELS[code]
         archive.append(dict(run=index, **evaluate(records, predictions)))
+        for cid, label in predictions.items():
+            repeated_labels[cid].append(label)
     report = dict(rq1=rq1, gold=gold_info, archived_runs=archive, archived_mean=source_mean(archive), inputs=inputs)
+    stable = sum(len(set(labels)) == 1 for labels in repeated_labels.values())
+    report["archived_stability"] = dict(runs=len(archive), records=len(records),
+                                        identical_six_class_labels=stable, agreement=stable / len(records))
     if annotations is not None:
         rows = index_rows(read_csv(annotations, ["comment_id", "source", "final_label", "error"]),
                           "comment_id", str(annotations))
