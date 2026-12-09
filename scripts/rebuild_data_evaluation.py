@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import statistics
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -77,6 +78,8 @@ def adoption_census(read):
 
     totals = Counter()
     declared = set()
+    comment_urls = set()
+    alias_rows = 0
     actions = {}
     for slug, level in ACTIONS:
         directory = Path("_data") / slug / "crawled_data"
@@ -91,7 +94,19 @@ def adoption_census(read):
         if mature:
             general = level == "PR" or slug == "mattzcarey_code-review-gpt"
             name = "pr_comment_map.csv" if general else "pr_review_map.csv"
-            activity = read(directory / name, ["Repository", "Affiliated_PR_URL", "Comment_URL"])
+            activity = read(directory / name, ["Repository", "Affiliated_PR_URL", "Comment_ID", "Comment_URL"])
+            for row in activity:
+                repo = row["Repository"].strip()
+                cid = row["Comment_ID"].strip()
+                url = row["Comment_URL"].strip().casefold()
+                pr = row["Affiliated_PR_URL"].strip()
+                match = re.fullmatch(r"https://api\.github\.com/repos/([^/]+/[^/]+)/(issues|pulls)/comments/(\d+)", url)
+                if (not match or match[3] != cid or url in comment_urls
+                        or not re.fullmatch(re.escape("https://api.github.com/repos/" + match[1]) + r"/pulls/\d+", pr, re.IGNORECASE)
+                        or (row.get("PR_Number") and row["PR_Number"].strip() != pr.rsplit("/", 1)[1])):
+                    raise ValueError("Invalid or duplicate archived comment mapping in %s: %s" % (slug, cid))
+                comment_urls.add(url)
+                alias_rows += match[1] != repo.casefold()
         active = {row["Repository"].strip().casefold() for row in activity}
         prs = {row["Affiliated_PR_URL"].strip().casefold() for row in activity}
         comments = index_rows(activity, "Comment_URL", slug)
@@ -106,6 +121,7 @@ def adoption_census(read):
     changes = [int(row["Modification_Count"]) for row in commits.values()]
     top_four = sorted(actions, key=lambda key: actions[key]["comments"], reverse=True)[:4]
     return {"by_action": actions, "totals": dict(totals), "customized": customized,
+            "validated_unique_comment_urls": len(comment_urls), "repository_name_differs_from_url": alias_rows,
             "mature_without_activity": totals["mature"] - totals["active"],
             "zero_config_changes": changes.count(0), "mean_config_changes": statistics.mean(changes),
             "top_four_actions": top_four,
@@ -177,10 +193,26 @@ def run(root, output, annotations=None):
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=str(output)) as temp:
         gold_file = write_jsonl(records, Path(temp) / "gold150.jsonl")
+        if annotations is not None:
+            with (Path(temp) / "scored-annotations.csv").open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.writer(handle)
+                writer.writerow(["comment_id", "source", "gold_label", "final_label"])
+                for rec in records:
+                    writer.writerow([rec.comment_id, rec.source, rec.gold_label, rows[rec.comment_id]["final_label"]])
+        with (Path(temp) / "table-vii.csv").open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["run", "task", "accuracy", "macro_f1"])
+            for name, summary in [("archived-five-run-mean", report["archived_mean"]),
+                                  ("project", report.get("annotations", {}).get("source_mean", {}))]:
+                for task, values in summary.items():
+                    writer.writerow([name, task, values["accuracy"], values["macro_f1"]])
         report_file = Path(temp) / "data-evaluation.json"
         report_file.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
         gold_file.replace(output / gold_file.name)
         report_file.replace(output / report_file.name)
+        (Path(temp) / "table-vii.csv").replace(output / "table-vii.csv")
+        if annotations is not None:
+            (Path(temp) / "scored-annotations.csv").replace(output / "scored-annotations.csv")
     return report
 
 

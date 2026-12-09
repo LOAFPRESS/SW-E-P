@@ -355,7 +355,10 @@ def _print_summary(summary, result) -> None:
 def _with_default_command(argv):
     """Allow ``python run.py -c config/config.yaml`` without a subcommand."""
     argv = list(argv)
-    if not argv or argv[0] not in KNOWN_COMMANDS + ("-h", "--help", "--version"):
+    if not argv:
+        from .rebuild import PROJECT
+        return ["rebuild", "--annotations", str(PROJECT / "data/predictions/deepseek-v2.1.csv")]
+    if argv[0] not in KNOWN_COMMANDS + ("-h", "--help", "--version"):
         return [DEFAULT_COMMAND] + argv
     return argv
 

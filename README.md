@@ -12,6 +12,8 @@
 
 ## 从 Zenodo 附录重建两项分工
 
+准备好相邻的 Zenodo 附录和 Python 依赖后，直接运行 `python run.py`。默认命令用随仓库保存的 v2.1 预测重建评估和两套模型，在新的完成目录内输出 `data-evaluation/scored-annotations.csv`、`data-evaluation/table-vii.csv` 和 `ml-analysis/` 下的 SHAP 图。在线生成新预测使用 `python run.py annotate`。小组需求分析总稿、答辩 PPT 和中文讲稿见 [Task 3 交付目录](docs/task3)。
+
 [英文实验报告](docs/replication-report.md) · [六页英文结果汇报](docs/group8-replication-briefing.pptx) · [尹捷睿分工：数据与评估](docs/member-a-data-evaluation.md) · [杨弋驰分工：建模与解释](docs/member-c-ml-analysis.md)
 
 安装 `requirements.txt` 的依赖后，在仓库根目录运行下列命令。默认读取相邻的 Zenodo 解压目录，重新生成结果的过程可离线运行。
