@@ -12,7 +12,7 @@
 
 ## 从 Zenodo 附录重建两项分工
 
-项目答辩材料涵盖三个研究问题、三人分工与工程验收。英文 PPT 的每页均附中文演讲者备注，排练时可使用独立讲稿。[中文总结报告](docs/final/Group8-Final-Report-ZH.docx) · [英文汇报 PPT](docs/final/Group8-Final-Review-EN.pptx) · [逐页中文讲稿](docs/final/Group8-Presenter-Script-ZH.docx)
+英文项目答辩共 18 页，建议三人合讲 18 分 20 秒。内容从提案和需求设计讲到数据重建、两阶段标注、提示词实验、随机森林与 SHAP、工程验收和研究局限。每页附中文演讲者备注，独立讲稿给出逐页时间、换人节点及 15 分钟精简讲法。[中文总结报告](docs/final/Group8-Final-Report-ZH.docx) · [英文汇报 PPT](docs/final/Group8-Final-Review-EN.pptx) · [逐页中文讲稿](docs/final/Group8-Presenter-Script-ZH.docx)
 
 准备好相邻的 Zenodo 附录和 Python 依赖后，直接运行 `python run.py`。默认命令用随仓库保存的 v2.1 预测重建评估和两套模型，在新的完成目录内输出 `data-evaluation/scored-annotations.csv`、`data-evaluation/table-vii.csv` 和 `ml-analysis/` 下的 SHAP 图。在线生成新预测使用 `python run.py annotate`。小组需求分析总稿、答辩 PPT 和中文讲稿见 [Task 3 交付目录](docs/task3)。
 
