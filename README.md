@@ -10,6 +10,12 @@
 
 复现一篇 TSE 2026 论文《Does AI Code Review Lead to Code Changes? A Case Study of GitHub Actions》中的 LLM 辅助实证分析框架：重建两阶段 LLM 标注流水线（评论分类 + 采纳判断），并用随机森林（Random Forest）+ SHAP 做可解释性分析。复用公开的 Zenodo 数据集与原始 prompt，无需重新采集数据。
 
+## 第二次课堂汇报
+
+[英文 PPT（含中文备注）](docs/final/Group8-Pre2-EN.pptx) · [分人中文讲稿与演示操作](docs/final/Group8-Pre2-Script-ZH.docx)
+
+全程预计 17 分 10 秒。尹捷睿讲系统设计和数据校验，刘思懿演示两阶段标注、测试与隐私决策，杨弋驰讲模型结果、职业责任和知识产权。第 9 页使用 12 条合成评论和本地模拟客户端，演示命令在讲稿首页。
+
 ## 从 Zenodo 附录重建两项分工
 
 英文项目答辩共 18 页，建议三人合讲 18 分 20 秒。内容从提案和需求设计讲到数据重建、两阶段标注、提示词实验、随机森林与 SHAP、工程验收和研究局限。每页附中文演讲者备注，独立讲稿给出逐页时间、换人节点及 15 分钟精简讲法。[中文总结报告](docs/final/Group8-Final-Report-ZH.docx) · [英文汇报 PPT](docs/final/Group8-Final-Review-EN.pptx) · [逐页中文讲稿](docs/final/Group8-Presenter-Script-ZH.docx)
